@@ -150,6 +150,7 @@ The designer's file is the VISUAL reference. Our components are the STRUCTURAL r
 3. **Pages must be thin** — only composition logic (VStack/HStack/ZStack of DS components), state management (@State), and navigation
 4. **No raw styling in pages** — colors, fonts, spacing, radius should come from components or theme tokens
 5. **Always use DSCard as container** — never build raw containers with `.background().clipShape()` in pages
+6. **Every card container has a 32px corner radius (MANDATORY)**: `theme.radius.xl` in Swift, `var(--radius-xl)` on the web, which is `DSCard`'s default. It covers every card, panel, tile and sheet surface in every app built on this DS. Never pass a smaller radius (`xs`, `sm`, `md`, `lg`) to a card container, and never pin a card radius in a screen spec (`static let cardRadius: CGFloat = 12` is a bug). Smaller radii are only for elements inside a card (chips, inputs, badges, code blocks). Style `sharp` collapses `xl` to 0 through the token, never at the call site.
 
 ### NEVER DO THIS — Common violations:
 - ❌ `RoundedRectangle(cornerRadius: ...).fill(color)` → ✅ `DSCard(background: color, radius: theme.radius.xl, padding: 0) { Color.clear }`
