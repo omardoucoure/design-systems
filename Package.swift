@@ -18,7 +18,8 @@ let package = Package(
         .target(
             name: "DesignSystem",
             resources: [
-                .process("Resources")
+                .process("Resources"),
+                .copy("Atlas")
             ]
         ),
         .testTarget(
