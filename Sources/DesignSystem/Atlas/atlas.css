@@ -187,3 +187,5 @@ html.is-native { --at-side: clamp(calc(var(--at-card-w) * 1.25), 26vw, calc(var(
 .at-tl-key i.is-long { background: none; }
 .at-detail .at-d-line { margin: var(--space-sm) 0 0; font: var(--type-body); line-height: 1.5; }
 @media (prefers-reduced-motion: reduce) { .at-card { transition: none; } .at-wires .flow { animation: none; } }
+.at-row.at-dock { display: none; }
+html.is-embed body { padding-bottom: 0; }

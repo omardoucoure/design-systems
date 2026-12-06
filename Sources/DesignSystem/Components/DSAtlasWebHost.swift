@@ -2,19 +2,17 @@ import SwiftUI
 import WebKit
 
 final class AtlasWebCoordinator: NSObject, WKScriptMessageHandler {
-    var onSize: (CGSize) -> Void
+    var onHeight: (CGFloat) -> Void
     var loaded: (json: String, dark: Bool)?
 
-    init(onSize: @escaping (CGSize) -> Void) {
-        self.onSize = onSize
+    init(onHeight: @escaping (CGFloat) -> Void) {
+        self.onHeight = onHeight
     }
 
     func userContentController(_ controller: WKUserContentController, didReceive message: WKScriptMessage) {
         guard let size = message.body as? [String: Any],
-              let width = (size["width"] as? NSNumber)?.doubleValue,
               let height = (size["height"] as? NSNumber)?.doubleValue else { return }
-        let report = CGSize(width: width, height: height)
-        DispatchQueue.main.async { self.onSize(report) }
+        DispatchQueue.main.async { self.onHeight(CGFloat(height)) }
     }
 
     func makeWebView() -> WKWebView {
@@ -32,8 +30,7 @@ final class AtlasWebCoordinator: NSObject, WKScriptMessageHandler {
         return web
     }
 
-    func update(_ web: WKWebView, json: String, dark: Bool, zoom: CGFloat) {
-        if web.pageZoom != zoom { web.pageZoom = zoom }
+    func update(_ web: WKWebView, json: String, dark: Bool) {
         guard loaded?.json != json || loaded?.dark != dark else { return }
         loaded = (json, dark)
         let controller = web.configuration.userContentController
@@ -52,16 +49,15 @@ final class AtlasWebCoordinator: NSObject, WKScriptMessageHandler {
 struct AtlasWebHost: NSViewRepresentable {
     let json: String
     let dark: Bool
-    let zoom: CGFloat
-    let onSize: (CGSize) -> Void
+    let onHeight: (CGFloat) -> Void
 
-    func makeCoordinator() -> AtlasWebCoordinator { AtlasWebCoordinator(onSize: onSize) }
+    func makeCoordinator() -> AtlasWebCoordinator { AtlasWebCoordinator(onHeight: onHeight) }
 
     func makeNSView(context: Context) -> WKWebView { context.coordinator.makeWebView() }
 
     func updateNSView(_ web: WKWebView, context: Context) {
-        context.coordinator.onSize = onSize
-        context.coordinator.update(web, json: json, dark: dark, zoom: zoom)
+        context.coordinator.onHeight = onHeight
+        context.coordinator.update(web, json: json, dark: dark)
     }
 
     static func dismantleNSView(_ web: WKWebView, coordinator: AtlasWebCoordinator) {
@@ -72,16 +68,15 @@ struct AtlasWebHost: NSViewRepresentable {
 struct AtlasWebHost: UIViewRepresentable {
     let json: String
     let dark: Bool
-    let zoom: CGFloat
-    let onSize: (CGSize) -> Void
+    let onHeight: (CGFloat) -> Void
 
-    func makeCoordinator() -> AtlasWebCoordinator { AtlasWebCoordinator(onSize: onSize) }
+    func makeCoordinator() -> AtlasWebCoordinator { AtlasWebCoordinator(onHeight: onHeight) }
 
     func makeUIView(context: Context) -> WKWebView { context.coordinator.makeWebView() }
 
     func updateUIView(_ web: WKWebView, context: Context) {
-        context.coordinator.onSize = onSize
-        context.coordinator.update(web, json: json, dark: dark, zoom: zoom)
+        context.coordinator.onHeight = onHeight
+        context.coordinator.update(web, json: json, dark: dark)
     }
 
     static func dismantleUIView(_ web: WKWebView, coordinator: AtlasWebCoordinator) {

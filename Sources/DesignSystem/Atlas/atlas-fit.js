@@ -1,4 +1,4 @@
-window.AtlasFit = function (C, title, term, NATIVE, after) {
+window.AtlasFit = function (C, title, term, NATIVE, after, opts) {
   function rewire() {
     C.rewire();
     if (after) after();
@@ -92,7 +92,7 @@ window.AtlasFit = function (C, title, term, NATIVE, after) {
     arrange(rows, pick.cap);
     var kids = [].slice.call(rows.children, 1), base = parseFloat(getComputedStyle(rows).rowGap) || 0;
     var gaps = Math.max(0, kids.length - 1) * base, spare = innerHeight - m - C.board.offsetHeight - title.offsetHeight;
-    if (spare > 1 && gaps > 0) root.style.setProperty("--at-row-space", (base * (gaps + spare) / gaps).toFixed(1) + "px");
+    if (!(opts && opts.embed) && spare > 1 && gaps > 0) root.style.setProperty("--at-row-space", (base * (gaps + spare) / gaps).toFixed(1) + "px");
     rewire();
   }
   return { fit: fit, rewire: rewire, reveal: reveal };

@@ -30,20 +30,22 @@ final class DSAtlasWebViewSpecTests: XCTestCase {
         XCTAssertTrue(html.contains("atlas.js"))
     }
 
-    func testTheBoardShrinksToFitButNeverGrows() {
-        XCTAssertEqual(DSAtlasWebView.Metrics.zoom(boardWidth: 900, available: 600), 600.0 / 900.0, accuracy: 0.0001)
-        XCTAssertEqual(DSAtlasWebView.Metrics.zoom(boardWidth: 600, available: 900), 1)
-        XCTAssertEqual(DSAtlasWebView.Metrics.zoom(boardWidth: 0, available: 900), 1)
+    func testTheBoardIsNeverZoomedLikeThePFUStudioWindow() throws {
+        let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+        let host = try String(contentsOf: root.appendingPathComponent("Sources/DesignSystem/Components/DSAtlasWebHost.swift"), encoding: .utf8)
+        XCTAssertFalse(host.contains("pageZoom"))
     }
 
-    func testTheHeightFollowsTheZoomedBoard() {
-        XCTAssertEqual(DSAtlasWebView.Metrics.height(boardHeight: 600, zoom: 0.5), 300)
+    func testTheHeightIsTheReportedBoardHeight() {
+        XCTAssertEqual(DSAtlasWebView.Metrics.height(reported: 640), 640)
+        XCTAssertEqual(DSAtlasWebView.Metrics.height(reported: -3), 0)
     }
 
     func testTheBootstrapHandsTheDataAndTheColourModeToThePage() {
         let dark = DSAtlasWebView.Engine.bootstrap(json: #"{"rows":[]}"#, dark: true)
         XCTAssertTrue(dark.contains(#"window.ATLAS = {"rows":[]};"#))
         XCTAssertTrue(dark.contains("darkRounded"))
+        XCTAssertTrue(dark.contains("window.ATLAS_EMBED = true;"))
         XCTAssertTrue(DSAtlasWebView.Engine.bootstrap(json: "{}", dark: false).contains("lightRounded"))
     }
 

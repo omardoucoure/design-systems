@@ -3,8 +3,7 @@ import WebKit
 
 public struct DSAtlasWebView: View {
     @Environment(\.colorScheme) private var colorScheme
-    @State private var board = CGSize.zero
-    @State private var width: CGFloat = 0
+    @State private var reported: CGFloat = 0
 
     private let json: String
 
@@ -13,30 +12,14 @@ public struct DSAtlasWebView: View {
     }
 
     public var body: some View {
-        AtlasWebHost(json: json, dark: colorScheme == .dark, zoom: zoom) { board = $0 }
-            .frame(height: Metrics.height(boardHeight: board.height, zoom: zoom))
+        AtlasWebHost(json: json, dark: colorScheme == .dark) { reported = $0 }
             .frame(maxWidth: .infinity)
-            .background(
-                GeometryReader { geo in
-                    Color.clear
-                        .onAppear { width = geo.size.width }
-                        .onChange(of: geo.size.width) { newWidth in width = newWidth }
-                }
-            )
-    }
-
-    private var zoom: CGFloat {
-        Metrics.zoom(boardWidth: board.width, available: width)
+            .frame(height: Metrics.height(reported: reported))
     }
 
     public enum Metrics {
-        public static func zoom(boardWidth: CGFloat, available: CGFloat) -> CGFloat {
-            guard boardWidth > 0, available > 0 else { return 1 }
-            return min(1, available / boardWidth)
-        }
-
-        public static func height(boardHeight: CGFloat, zoom: CGFloat) -> CGFloat {
-            boardHeight * zoom
+        public static func height(reported: CGFloat) -> CGFloat {
+            max(reported, 0)
         }
     }
 
@@ -57,6 +40,7 @@ public struct DSAtlasWebView: View {
             let style = dark ? "darkRounded" : "lightRounded"
             return "document.documentElement.dataset.brand = \"coralCamo\"; "
                 + "document.documentElement.dataset.style = \"\(style)\"; "
+                + "window.ATLAS_EMBED = true; "
                 + "window.ATLAS = \(json);"
         }
     }

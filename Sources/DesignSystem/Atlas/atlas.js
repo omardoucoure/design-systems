@@ -5,6 +5,7 @@
   var PALETTE = ["--semantic-info", "--semantic-success", "--semantic-warn", "--s-100"];
   var $ = function (id) { return document.getElementById(id); };
   var LIVE = /[?&]live\b/.test(location.search) && !!window.AtlasLive;
+  var EMBED = /[?&]embed\b/.test(location.search) || window.ATLAS_EMBED === true;
   var stage, board, wires, fx, glow, S = 1, T = 0, ROUTES = {}, FAILED = [], DOCK = null, CARDS = {}, ELEMS = [], RUNS = [], HIST = {}, cur = 0, okUntil = {};
 
   function el(tag, cls, parent, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; if (parent) parent.appendChild(e); return e; }
@@ -72,6 +73,7 @@
     wires = svg(board, "svg", { "class": "at-wires", "aria-hidden": "true" });
     if (D.title) el("h1", "at-title", board, D.title);
     var rows = el("div", "at-rows", board);
+    if (EMBED) { document.documentElement.classList.add("is-native", "is-embed"); el("div", "at-row at-dock", rows); }
     D.rows.forEach(function (row) {
       var r = el("div", "at-row", rows);
       row.forEach(function (p) {
@@ -287,9 +289,16 @@
     ELEMS.forEach(function (e) { e.style.cursor = "pointer"; e.addEventListener("click", function () { shown === e.id ? hide() : open(e); }); });
     document.addEventListener("keydown", function (k) { if (k.key === "Escape") hide(); });
   }
+  function embed() {
+    var C = { board: board, stage: stage, scale: function (z) { S = z; }, failed: function () { return FAILED; }, rewire: function () { route(); drawWires(RUNS.length ? RUNS.map(function (R) { return R.f; }) : D.flows); } };
+    var F = window.AtlasFit(C, document.createElement("div"), null, true, null, { embed: true }), w = innerWidth;
+    F.fit();
+    addEventListener("resize", function () { if (innerWidth !== w) { w = innerWidth; F.fit(); } });
+  }
   function boot() {
     episode(); build(); fit(); PAD = gap(); route();
     if (LIVE) return window.AtlasLive({ D: D, board: board, CARDS: CARDS, ELEMS: ELEMS, path: path, len: len, makeDot: makeDot, drawDot: drawDot, say: say, routes: function () { return ROUTES; }, failed: function () { return FAILED; }, dock: function (f) { DOCK = f; }, rewire: function () { route(); drawWires(D.flows); }, stage: stage, scale: function (z) { S = z; } });
+    if (EMBED) embed();
     start(0); render();
     window.atlas = { routes: function () { return ROUTES; }, failed: function () { return FAILED; }, scale: function () { return S; }, play: function (n) { start(n); render(); }, flows: D.flows.length, pairs: pairs, loops: function () { return LOOPS; }, step: function (dt) { T += dt; advance(dt); render(); camStep(dt); } };
     CAM.on = /[?&]record\b/.test(location.search) && /[?&]zoom\b/.test(location.search); if (CAM.on) stage.style.transformOrigin = "0 0";
