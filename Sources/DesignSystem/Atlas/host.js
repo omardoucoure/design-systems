@@ -13,3 +13,6 @@
   }
   watch();
 })();
+document.addEventListener("atlas:ended", function () {
+  if (window.webkit && webkit.messageHandlers.atlasState) webkit.messageHandlers.atlasState.postMessage("ended");
+});

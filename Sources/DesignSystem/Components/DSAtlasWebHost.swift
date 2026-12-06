@@ -3,13 +3,20 @@ import WebKit
 
 final class AtlasWebCoordinator: NSObject, WKScriptMessageHandler {
     var onHeight: (CGFloat) -> Void
+    var onEnded: () -> Void
     var loaded: (json: String, dark: Bool)?
+    var played = 0
 
-    init(onHeight: @escaping (CGFloat) -> Void) {
+    init(onHeight: @escaping (CGFloat) -> Void, onEnded: @escaping () -> Void) {
         self.onHeight = onHeight
+        self.onEnded = onEnded
     }
 
     func userContentController(_ controller: WKUserContentController, didReceive message: WKScriptMessage) {
+        if message.name == "atlasState" {
+            DispatchQueue.main.async { self.onEnded() }
+            return
+        }
         guard let size = message.body as? [String: Any],
               let height = (size["height"] as? NSNumber)?.doubleValue else { return }
         DispatchQueue.main.async { self.onHeight(CGFloat(height)) }
@@ -18,6 +25,7 @@ final class AtlasWebCoordinator: NSObject, WKScriptMessageHandler {
     func makeWebView() -> WKWebView {
         let configuration = WKWebViewConfiguration()
         configuration.userContentController.add(self, name: "atlasSize")
+        configuration.userContentController.add(self, name: "atlasState")
         let web = WKWebView(frame: .zero, configuration: configuration)
         #if os(macOS)
         web.setValue(false, forKey: "drawsBackground")
@@ -30,7 +38,11 @@ final class AtlasWebCoordinator: NSObject, WKScriptMessageHandler {
         return web
     }
 
-    func update(_ web: WKWebView, json: String, dark: Bool) {
+    func update(_ web: WKWebView, json: String, dark: Bool, plays: Int) {
+        if plays != played {
+            played = plays
+            web.evaluateJavaScript(DSAtlasWebView.Engine.playScript)
+        }
         guard loaded?.json != json || loaded?.dark != dark else { return }
         loaded = (json, dark)
         let controller = web.configuration.userContentController
@@ -42,6 +54,7 @@ final class AtlasWebCoordinator: NSObject, WKScriptMessageHandler {
 
     static func dismantle(_ web: WKWebView) {
         web.configuration.userContentController.removeScriptMessageHandler(forName: "atlasSize")
+        web.configuration.userContentController.removeScriptMessageHandler(forName: "atlasState")
     }
 }
 
@@ -49,15 +62,18 @@ final class AtlasWebCoordinator: NSObject, WKScriptMessageHandler {
 struct AtlasWebHost: NSViewRepresentable {
     let json: String
     let dark: Bool
+    let plays: Int
     let onHeight: (CGFloat) -> Void
+    let onEnded: () -> Void
 
-    func makeCoordinator() -> AtlasWebCoordinator { AtlasWebCoordinator(onHeight: onHeight) }
+    func makeCoordinator() -> AtlasWebCoordinator { AtlasWebCoordinator(onHeight: onHeight, onEnded: onEnded) }
 
     func makeNSView(context: Context) -> WKWebView { context.coordinator.makeWebView() }
 
     func updateNSView(_ web: WKWebView, context: Context) {
         context.coordinator.onHeight = onHeight
-        context.coordinator.update(web, json: json, dark: dark)
+        context.coordinator.onEnded = onEnded
+        context.coordinator.update(web, json: json, dark: dark, plays: plays)
     }
 
     static func dismantleNSView(_ web: WKWebView, coordinator: AtlasWebCoordinator) {
@@ -68,15 +84,18 @@ struct AtlasWebHost: NSViewRepresentable {
 struct AtlasWebHost: UIViewRepresentable {
     let json: String
     let dark: Bool
+    let plays: Int
     let onHeight: (CGFloat) -> Void
+    let onEnded: () -> Void
 
-    func makeCoordinator() -> AtlasWebCoordinator { AtlasWebCoordinator(onHeight: onHeight) }
+    func makeCoordinator() -> AtlasWebCoordinator { AtlasWebCoordinator(onHeight: onHeight, onEnded: onEnded) }
 
     func makeUIView(context: Context) -> WKWebView { context.coordinator.makeWebView() }
 
     func updateUIView(_ web: WKWebView, context: Context) {
         context.coordinator.onHeight = onHeight
-        context.coordinator.update(web, json: json, dark: dark)
+        context.coordinator.onEnded = onEnded
+        context.coordinator.update(web, json: json, dark: dark, plays: plays)
     }
 
     static func dismantleUIView(_ web: WKWebView, coordinator: AtlasWebCoordinator) {
