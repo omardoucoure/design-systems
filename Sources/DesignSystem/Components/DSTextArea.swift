@@ -11,6 +11,7 @@ import SwiftUI
 /// ```
 public struct DSTextArea: View {
     @Environment(\.theme) private var theme
+    @Environment(\.dsSurface) private var surface
 
     @Binding private var _text: String
     private var _title: LocalizedStringKey?
@@ -92,7 +93,7 @@ public struct DSTextArea: View {
                 TextEditor(text: $_text)
                     .font(theme.typography.bodyRegular.font)
                     .tracking(theme.typography.bodyRegular.tracking)
-                    .foregroundStyle(theme.colors.textNeutral9.opacity(0.75))
+                    .foregroundStyle(Self.textColor(theme: theme))
                     .scrollContentBackground(.hidden)
                     .scrollIndicators(.hidden)
                     .flattenedTextContainerInset()
@@ -102,7 +103,23 @@ public struct DSTextArea: View {
             }
         }
         .padding(theme.spacing.md)
-        .background(theme.colors.surfaceNeutral2)
-        .clipShape(RoundedRectangle(cornerRadius: theme.radius.lg))
+        .background(Self.background(on: surface, theme: theme))
+        .clipShape(RoundedRectangle(cornerRadius: Self.cornerRadius(theme: theme)))
+    }
+
+    public static func background(on surface: DSSurface, theme: ThemeConfiguration) -> Color {
+        switch surface {
+        case .page: return theme.colors.surfaceNeutral2
+        case .card: return theme.colors.surfaceNeutral3
+        case .inset, .hero, .heroStrong, .accent: return theme.colors.surfaceNeutral05
+        }
+    }
+
+    public static func textColor(theme: ThemeConfiguration) -> Color {
+        theme.colors.textNeutral9
+    }
+
+    public static func cornerRadius(theme: ThemeConfiguration) -> CGFloat {
+        theme.radius.md
     }
 }

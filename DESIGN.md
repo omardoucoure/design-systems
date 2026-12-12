@@ -149,6 +149,16 @@ Stat card anatomy: title `h4` + one semantic tag badge (delta) in a row, caption
 - Tags and counters use semantic colours (`infoFocus`, success, warning, error) or neutral; brand-coloured tags are rare.
 - Lists use the List component inside a `surfaceNeutral2` container, padding 12, radius 32; title `bodySemiBold`, supporting `captionRegular` in `textNeutral8`.
 
+
+### Text fields
+
+| Field sits on | Field background | Swift | Web |
+|---|---|---|---|
+| Page | `surfaceNeutral2` | `DSTextArea` (reads `\.dsSurface`) | `.input--filled` |
+| Card | `surfaceNeutral3` (inset) | same, inside `DSCard` | `.input--filled.input--inset` |
+| Inset, hero, accent | `surfaceNeutral05` | same | |
+
+A field never takes the colour of the surface below it: an answer box that matches its card is invisible. Typed text is `textNeutral9` at full strength, the placeholder is the surface dim colour, corners are `radius.md` (12).
 ## 8. Before shipping a screen
 
 | Check | Pass when |
