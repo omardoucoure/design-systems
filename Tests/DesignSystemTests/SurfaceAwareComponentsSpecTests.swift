@@ -136,3 +136,26 @@ final class SurfaceAwareComponentsSpecTests: XCTestCase {
         XCTAssertEqual(DSStepRail.State.labelColor(.upcoming, surface: hero, theme: theme), hero.dim)
     }
 }
+
+final class TagSurfaceSpecTests: XCTestCase {
+    private let dark = ThemeConfiguration(brand: .coralCamo, style: .darkRounded)
+    private let light = ThemeConfiguration(brand: .coralCamo, style: .lightRounded)
+
+    func testNeutralTagOnACardUsesTheInsetSurface() {
+        for theme in [light, dark] {
+            XCTAssertEqual(DSTag.background(for: .neutral, theme: theme, surface: .card), theme.colors.surfaceNeutral3)
+        }
+    }
+
+    func testNeutralTagNeverMatchesTheSurfaceItSitsOn() {
+        for theme in [light, dark] {
+            for surface in DSSurface.allCases {
+                XCTAssertNotEqual(DSTag.background(for: .neutral, theme: theme, surface: surface), theme.colors.surface(surface).background)
+            }
+        }
+    }
+
+    func testOtherVariantsIgnoreTheSurface() {
+        XCTAssertEqual(DSTag.background(for: .info, theme: dark, surface: .card), DSTag.background(for: .info, theme: dark))
+    }
+}

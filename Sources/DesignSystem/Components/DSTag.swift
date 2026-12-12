@@ -12,6 +12,7 @@ public enum DSTagVariant: Sendable, CaseIterable {
 
 public struct DSTag: View {
     @Environment(\.theme) private var theme
+    @Environment(\.dsSurface) private var surface
 
     private let _text: LocalizedStringKey
     private let _variant: DSTagVariant
@@ -30,7 +31,7 @@ public struct DSTag: View {
             .padding(.vertical, theme.components.tag.verticalPadding)
             .frame(height: theme.components.tag.height)
             .background(
-                Capsule().fill(Self.background(for: _variant, theme: theme))
+                Capsule().fill(Self.background(for: _variant, theme: theme, surface: surface))
             )
     }
 
@@ -43,6 +44,15 @@ public struct DSTag: View {
         case .info:    return theme.colors.infoBg
         case .neutral: return theme.colors.borderNeutral3
         case .strong:  return theme.colors.surfacePrimary100
+        }
+    }
+
+    public static func background(for variant: DSTagVariant, theme: ThemeConfiguration, surface: DSSurface) -> Color {
+        guard variant == .neutral else { return background(for: variant, theme: theme) }
+        switch surface {
+        case .card: return theme.colors.surfaceNeutral3
+        case .page, .inset: return theme.colors.surfaceNeutral2
+        case .hero, .heroStrong, .accent: return theme.colors.surfaceNeutral05
         }
     }
 
