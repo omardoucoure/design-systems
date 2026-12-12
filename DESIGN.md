@@ -59,6 +59,8 @@ Rules:
 1. 4 to 6 distinct sizes per screen (designer median 5).
 2. Workhorse weights are Medium and SemiBold. No Light, no Bold headings.
 3. Never change a style's size at the call site.
+4. 12pt (`small`) is for captions and comparison lines only, never for body, supporting text, card labels or helper lines. Supporting and helper text is 14 (`captionRegular`); a label above a card's content is 14 (`caption`), sentence case, never uppercase.
+5. Body copy is `body` (16 Medium); Regular weight is the exception (378 of 6,933 texts).
 
 ## 4. Spacing and shape
 
@@ -84,8 +86,8 @@ Rules:
 
 | Size | Height | Padding H / V | Label | Where |
 |---|---|---|---|---|
-| Big | 56 | 24 / 16 | 16 SemiBold | the screen's primary action, bottom CTA zone, card main action on hero cards |
-| Medium | 40 | 16 / 8 | 16 SemiBold | app bar actions, icon buttons (40 x 40), body actions |
+| Big | 56 | 24 / 16 | 16 SemiBold | the screen's primary action, bottom CTA zone, the main action of a card whose job is to start something (a session, a quiz, a sign-up); fills the card width when the buttons do not fit on one row |
+| Medium | 40 | 16 / 8 | 16 SemiBold (Neutral: 14) | app bar actions, icon buttons (40 x 40), body actions |
 | Small | 32 | 12 / 4 | 14 SemiBold | secondary actions inside cards, chips, segmented pickers |
 
 | Style | When |

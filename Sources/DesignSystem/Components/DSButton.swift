@@ -24,6 +24,17 @@ public enum DSButtonStyle: Sendable, CaseIterable {
 
 // MARK: - Button Size
 
+public enum DSButtonLabel {
+    public static func style(size: DSButtonSize, style: DSButtonStyle, typography: TypographyTokens) -> TypographyStyle {
+        switch (size, style) {
+        case (.big, _): return typography.bodySemiBold
+        case (.medium, .neutral), (.medium, .neutralLight): return typography.label
+        case (.medium, _): return typography.bodySemiBold
+        case (.small, _): return typography.label
+        }
+    }
+}
+
 public enum DSButtonSize: Sendable, CaseIterable {
     /// Height 56, icon 24, font bodySemiBold(16).
     case big
@@ -395,17 +406,11 @@ public struct DSButton: View {
     }
 
     private var textFont: Font {
-        switch _size {
-        case .big: return theme.typography.bodySemiBold.font
-        case .medium, .small: return theme.typography.label.font
-        }
+        DSButtonLabel.style(size: _size, style: _style, typography: theme.typography).font
     }
 
     private var textTracking: CGFloat {
-        switch _size {
-        case .big: return theme.typography.bodySemiBold.tracking
-        case .medium, .small: return theme.typography.label.tracking
-        }
+        DSButtonLabel.style(size: _size, style: _style, typography: theme.typography).tracking
     }
 
     // MARK: - Resolved Colors
