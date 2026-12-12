@@ -75,6 +75,7 @@ Rules:
 3. Never change a style's size at the call site.
 4. 12pt (`small`) is for captions and comparison lines only, never for body, supporting text, card labels or helper lines. Supporting and helper text is 14 (`captionRegular`); a label above a card's content is 14 (`caption`), sentence case, never uppercase.
 5. Body copy is `body` (16 Medium); Regular weight is the exception (378 of 6,933 texts).
+6. Never build a text style by hand (`TypographyStyle(size: ...)`, `.font(.system(size:))`, a `*Size: CGFloat` constant in a screen spec). Pick the role from the table above. A hand-built style is how sizes like 12, 13, 15 and 17 slip in and make a screen look smaller than the design.
 
 ## 4. Spacing and shape
 
