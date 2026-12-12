@@ -1,5 +1,13 @@
 # Design System — Project Instructions
 
+## Token parity with Figma (MANDATORY)
+
+`tokens/tokens.json` and `tokens/primitives.json` are the Figma export and the only source for colours. Swift (`Theme/Style.swift`, `Theme/Brand.swift`) and web (`tokens.css`) must resolve every token to the same primitive in every brand and mode; `FigmaTokenParitySpecTests` enforces it. Never infer a dark value from the light one.
+
+## Every fix becomes a rule (MANDATORY)
+
+A design defect found and fixed is written the same day as a rule in `DESIGN.md` (and a test when it can be checked), so no screen or app repeats it.
+
 ## Composition rules (MANDATORY)
 
 `DESIGN.md` holds how components combine on a screen: background per use, text colour per surface, dim text, spacing, button size per context. Every app and page built on HaHo follows it. A component placed on any surface must take that surface's foreground from `DESIGN.md` section 2; a component that hardcodes a neutral text colour is a defect fixed here.

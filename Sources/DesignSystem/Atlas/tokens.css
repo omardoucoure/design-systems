@@ -268,7 +268,7 @@
   --text-secondary: var(--n-8);
   --text-muted:     var(--n-7);
   --text-faint:     var(--n-6);
-  --text-on-primary:#FAFAF9;
+  --text-on-primary:var(--n-0_5);
   --text-on-accent: var(--n-9);
   --text-inverse:   var(--n-0_5);
 

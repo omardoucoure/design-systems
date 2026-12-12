@@ -4,6 +4,20 @@ How to compose screens from HaHo components. Every rule is measured from the des
 
 Components define how one element looks. This file defines how elements combine: which background, which text colour on it, which spacing, which button size.
 
+## 0. Token source of truth (mobile and web)
+
+| Layer | File | Rule |
+|---|---|---|
+| Figma variables | `tokens/tokens.json` (semantic, 4 modes), `tokens/primitives.json` (hex, 4 brands) | the only source; exported from the Figma file |
+| Swift | `Sources/DesignSystem/Theme/Style.swift`, `Theme/Brand.swift` | every semantic colour resolves to the primitive `tokens.json` names, in every brand and mode |
+| Web | `design-system-web/tokens.css` and its copy `Sources/DesignSystem/Atlas/tokens.css` | every role (`--surface-*`, `--text-*`) is a `var(--primitive)` equal to the Figma variable; never a raw hex |
+
+Rules:
+1. Never map a token by eye or by "one step lighter". Read the Figma variable, then write it. Dark mode is not a mirror of light mode: `surfaceNeutral2` is `neutrals.8.5` in dark, not `neutrals.8`.
+2. `FigmaTokenParitySpecTests` checks Swift primitives, Swift semantic tokens and web roles against the Figma export. It must stay green; a red test is a token bug, never a test to relax.
+3. When Figma variables change, re-export the two JSON files first, then fix Swift and web until the parity test is green.
+4. Before saying a colour matches the design, measure pixels on the device screenshot and on the Figma frame. A match on a hex in code is not a match on screen.
+
 ## 1. Surfaces: which background for which use
 
 | Use | Swift | Web | Share in Figma |
@@ -82,6 +96,18 @@ Rules:
 4. Padding is uniform on all four sides unless the component says otherwise.
 5. Every value is a token; an off-scale value is a question, not a rounding.
 
+### App container
+
+| Measure | Value | Swift | Web |
+|---|---|---|---|
+| Side margin, every width (phone, iPad, desktop) | 12 | `spacing.sm` | `--space-sm` |
+| Gap between cards and sections | 12 | `spacing.sm` | `--space-sm` |
+| Top below the app bar, bottom above the home indicator | 12 | `spacing.sm` | `--space-sm` |
+
+Rules:
+1. One container for every width. No per-device padding constants (no 16 for phone, 40 for iPad): wide screens get two columns, never wider margins.
+2. Cards bring their own 32 padding; the container never adds to it.
+
 ## 5. Buttons
 
 | Size | Height | Padding H / V | Label | Where |
@@ -133,4 +159,7 @@ Stat card anatomy: title `h4` + one semantic tag badge (delta) in a row, caption
 | Card padding / gap | 32 / 24 (compact 24) |
 | Primary action | one `filledA`, Big |
 | Columns | 1 on phone, 2 on regular width, no lone half card |
+| Container | 12 side, 12 gap, 12 top and bottom, on every width |
+| Colours on screen | measured on the device screenshot against the Figma frame |
+| Token parity | `FigmaTokenParitySpecTests` green |
 | Values | all tokens, no literals |
