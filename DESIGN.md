@@ -160,7 +160,9 @@ Stat card anatomy: title `h4` + one semantic tag badge (delta) in a row, caption
 
 A field never takes the colour of the surface below it: an answer box that matches its card is invisible. Typed text is `textNeutral9` at full strength, the placeholder is the surface dim colour, corners are `radius.md` (12).
 
-While recording a spoken answer, `DSVoiceRecorderBar` takes the field's place with the same fill and corners: a live wave of the voice level in `accentOnSurface` (`DSSparkline`, 32 bars, newest on the right, silence still drawn), the elapsed time `m:ss` in `label` with tabular digits, then two small icon buttons, Cancel `outlined` with `x` and Done `filledA` with `check`. Recording is never shown by a label change alone.
+While recording a spoken answer, `DSVoiceRecorderBar` takes the field's place with the same fill and corners: a live wave of the voice level in `accentOnSurface` (`DSSparkline` with `.barAlignment(.center)`, 32 bars growing from the middle like a voice spectrum, newest on the right, silence still drawn), the elapsed time `m:ss` in `label` with tabular digits, then two small icon buttons, Cancel `outlined` with `xmark` and Done `filledA` with `check`. Recording is never shown by a label change alone.
+
+A close or cancel glyph is always `DSIcon.xmark`. `DSIcon.x` is the X brand logo and never means close.
 
 ## 8. Before shipping a screen
 

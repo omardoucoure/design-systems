@@ -21,6 +21,11 @@ final class DSSparklineSpecTests: XCTestCase {
         let sparkline = DSSparkline(values: [-0.2, 0.5, 1.4])
         XCTAssertEqual(sparkline.clampedValues, [0, 0.5, 1])
     }
+
+    func testBarsSitOnTheBaselineUnlessCentred() {
+        XCTAssertEqual(DSSparkline(values: [0.5])._barAlignment, .bottom)
+        XCTAssertEqual(DSSparkline(values: [0.5]).barAlignment(.center)._barAlignment, .center)
+    }
 }
 
 final class DSAvatarOverrideSpecTests: XCTestCase {

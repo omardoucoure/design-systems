@@ -53,4 +53,24 @@ final class DSVoiceRecorderBarSpecTests: XCTestCase {
             XCTAssertEqual(DSVoiceRecorderBar.waveColor(theme: theme), theme.colors.accentOnSurface)
         }
     }
+
+    func testTheWaveIsCentredLikeAVoiceSpectrum() {
+        XCTAssertEqual(DSVoiceRecorderBar.waveAlignment, .center)
+    }
+
+    func testCancelUsesTheCloseGlyphNeverTheXLogo() {
+        XCTAssertEqual(DSVoiceRecorderBar.cancelIcon, .xmark)
+    }
+
+    func testNoComponentDrawsTheXLogoAsAClose() throws {
+        let folder = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+            .appendingPathComponent("Sources/DesignSystem/Components")
+        let files = try FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil)
+            .filter { $0.pathExtension == "swift" }
+        let offenders = try files.filter {
+            let source = try String(contentsOf: $0, encoding: .utf8)
+            return source.contains(".icon(.x)") || source.contains("DSIconImage(.x,")
+        }
+        XCTAssertEqual(offenders.map(\.lastPathComponent), [])
+    }
 }

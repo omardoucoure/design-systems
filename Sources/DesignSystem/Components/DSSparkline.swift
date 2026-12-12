@@ -7,6 +7,7 @@ public struct DSSparkline: View {
     var _barColors: [Color] = []
     var _barRadius: CGFloat = 6
     var _barGap: CGFloat = 6
+    var _barAlignment: VerticalAlignment = .bottom
 
     public init(values: [Double]) {
         self.values = values
@@ -30,13 +31,19 @@ public struct DSSparkline: View {
         return copy
     }
 
+    public func barAlignment(_ alignment: VerticalAlignment) -> DSSparkline {
+        var copy = self
+        copy._barAlignment = alignment
+        return copy
+    }
+
     var clampedValues: [Double] {
         values.map { min(max($0, 0), 1) }
     }
 
     public var body: some View {
         GeometryReader { proxy in
-            HStack(alignment: .bottom, spacing: _barGap) {
+            HStack(alignment: _barAlignment, spacing: _barGap) {
                 ForEach(Array(clampedValues.enumerated()), id: \.offset) { index, value in
                     RoundedRectangle(cornerRadius: _barRadius)
                         .fill(color(at: index))
@@ -44,7 +51,7 @@ public struct DSSparkline: View {
                         .frame(maxWidth: .infinity)
                 }
             }
-            .frame(height: proxy.size.height, alignment: .bottom)
+            .frame(height: proxy.size.height, alignment: Alignment(horizontal: .center, vertical: _barAlignment))
         }
     }
 

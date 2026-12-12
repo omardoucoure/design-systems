@@ -13,6 +13,8 @@ public struct DSVoiceRecorderBar: View {
 
     public static let barCount = 32
     public static let silentLevel = 0.12
+    public static let waveAlignment: VerticalAlignment = .center
+    public static let cancelIcon: DSIcon = .xmark
 
     public init(levels: [Double], elapsed: TimeInterval,
                 onCancel: @escaping () -> Void, onDone: @escaping () -> Void) {
@@ -40,15 +42,16 @@ public struct DSVoiceRecorderBar: View {
                 .barColors(Array(repeating: Self.waveColor(theme: theme), count: Self.barCount))
                 .barRadius(theme.radius.xxs)
                 .barGap(theme.spacing.xxxs)
+                .barAlignment(Self.waveAlignment)
                 .frame(height: theme.components.button.smallHeight)
-                .animation(.linear(duration: 0.1), value: levels)
+                .animation(.easeOut(duration: 0.12), value: levels)
                 .accessibilityHidden(true)
             Text(Self.timeLabel(elapsed))
                 .font(theme.typography.label.font.monospacedDigit())
                 .tracking(theme.typography.label.tracking)
                 .foregroundStyle(theme.colors.textNeutral9)
             DSButton(action: onCancel)
-                .icon(.x)
+                .icon(Self.cancelIcon)
                 .buttonStyle(.outlined)
                 .buttonSize(.small)
                 .accessibilityLabel(_cancelLabel)
