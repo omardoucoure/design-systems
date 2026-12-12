@@ -164,6 +164,10 @@ While recording a spoken answer, `DSVoiceRecorderBar` takes the field's place wi
 
 A close or cancel glyph is always `DSIcon.xmark`. `DSIcon.x` is the X brand logo and never means close.
 
+### Widgets and Live Activities
+
+A home or Lock Screen widget and a Live Activity are drawn with `DSWidgetTipCard` on the `hero` surface (`surfacePrimary100`, text `textNeutral05`, supporting text at `textOpacity75`); the host paints `DSWidgetTipCard.background(theme:)` with `containerBackground` or `activityBackgroundTint`. Density follows the space: `compact` (headline `bodyBold`, no detail) for small and Lock Screen widgets, `regular` (headline `h5`, detail `body` up to 5 lines) for medium widgets and the Live Activity, `expanded` (headline `h4`, full detail, the example) for large widgets. Eyebrow `caption`, footnote and position `captionRegular`; padding `md`, `lg`, `xl` by density, gap `xs`. Never a raw colour or `Font.system` in a widget.
+
 ## 8. Before shipping a screen
 
 | Check | Pass when |
