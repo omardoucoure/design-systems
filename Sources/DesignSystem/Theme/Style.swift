@@ -77,9 +77,9 @@ public enum Style: String, CaseIterable, Sendable, Identifiable {
             return ColorTokens(
                 // Surface — dark: inverted neutrals, swapped brand colors
                 surfaceNeutral05: p.neutrals.n9,
-                surfaceNeutral1: p.neutrals.n85,
-                surfaceNeutral2: p.neutrals.n8,
-                surfaceNeutral3: p.neutrals.n7,
+                surfaceNeutral1: p.neutrals.n95,
+                surfaceNeutral2: p.neutrals.n85,
+                surfaceNeutral3: p.neutrals.n8,
                 surfaceNeutral9: p.neutrals.n05,
                 surfacePrimary80: p.primary80,
                 surfacePrimary100: p.secondary100,
