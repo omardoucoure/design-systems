@@ -24,7 +24,7 @@ Rules:
 |---|---|---|---|
 | Screen / page | `surfaceNeutral05` | `--surface-page` | 289 / 298 screens |
 | Default card (almost every card) | `surfaceNeutral2` (DSCard default) | `--surface-card` / `.card` | 368 cards |
-| Nested tile inside a card, chart track on a neutral card | `surfaceNeutral3` | `--surface-inset` / `.card--inset` | 56 |
+| Nested tile inside a card or a sheet (`DSCard` + `.cardSurface(.inset)`), chart track on a neutral card | `surfaceNeutral3` | `--surface-inset` / `.card--inset` | 56 |
 | Hero card: the one block the screen is about (KPI, featured metric, player, profile header) | `surfacePrimary100` | `--surface-card-strong` / `.card--strong` | 190 |
 | Strong hero, selected segment | `surfacePrimary120` | | 32 |
 | Brand accent card (rare, promotional) | `surfaceSecondary100` | `--surface-card-accent` / `.card--accent` | 64 |
