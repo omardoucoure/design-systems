@@ -159,6 +159,9 @@ Stat card anatomy: title `h4` + one semantic tag badge (delta) in a row, caption
 | Inset, hero, accent | `surfaceNeutral05` | same | |
 
 A field never takes the colour of the surface below it: an answer box that matches its card is invisible. Typed text is `textNeutral9` at full strength, the placeholder is the surface dim colour, corners are `radius.md` (12).
+
+While recording a spoken answer, `DSVoiceRecorderBar` takes the field's place with the same fill and corners: a live wave of the voice level in `accentOnSurface` (`DSSparkline`, 32 bars, newest on the right, silence still drawn), the elapsed time `m:ss` in `label` with tabular digits, then two small icon buttons, Cancel `outlined` with `x` and Done `filledA` with `check`. Recording is never shown by a label change alone.
+
 ## 8. Before shipping a screen
 
 | Check | Pass when |
