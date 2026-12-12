@@ -12,6 +12,7 @@ public struct DSStepRailStep: Identifiable, Sendable {
 
 public struct DSStepRail: View {
     @Environment(\.theme) private var theme
+    @Environment(\.dsSurface) private var surface
 
     private let steps: [DSStepRailStep]
     private let currentIndex: Int
@@ -75,7 +76,7 @@ public struct DSStepRail: View {
         public static func markerForeground(_ phase: Phase, theme: ThemeConfiguration) -> Color {
             switch phase {
             case .done, .active: return theme.colors.textNeutral05
-            case .upcoming: return theme.colors.textNeutral6
+            case .upcoming: return theme.colors.surface(.inset).dim
             }
         }
 
@@ -86,10 +87,10 @@ public struct DSStepRail: View {
             }
         }
 
-        public static func labelColor(_ phase: Phase, theme: ThemeConfiguration) -> Color {
+        public static func labelColor(_ phase: Phase, surface: DSSurfaceColors, theme: ThemeConfiguration) -> Color {
             switch phase {
-            case .active: return theme.colors.textNeutral9
-            case .done, .upcoming: return theme.colors.textNeutral6
+            case .active: return theme.colors.surface(.page).text
+            case .done, .upcoming: return surface.dim
             }
         }
 
@@ -132,7 +133,7 @@ public struct DSStepRail: View {
             Text(step.label)
                 .font(State.labelStyle(phase, theme: theme).font)
                 .tracking(State.labelStyle(phase, theme: theme).tracking)
-                .foregroundStyle(State.labelColor(phase, theme: theme))
+                .foregroundStyle(State.labelColor(phase, surface: theme.colors.surface(surface), theme: theme))
         }
         .padding(.horizontal, Metrics.itemHorizontalPadding)
         .frame(height: Metrics.itemHeight)

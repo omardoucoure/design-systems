@@ -47,6 +47,7 @@ public enum DSTopAppBarStyle: Sendable {
 /// ```
 public struct DSTopAppBar<CenterContent: View, Actions: View>: View {
     @Environment(\.theme) private var theme
+    @Environment(\.dsSurface) private var surface
 
     private var _title: LocalizedStringKey?
     private var _style: DSTopAppBarStyle
@@ -222,7 +223,7 @@ public struct DSTopAppBar<CenterContent: View, Actions: View>: View {
             Text(_title ?? "")
                 .font(theme.typography.h5.font)
                 .tracking(theme.typography.h5.tracking)
-                .foregroundStyle(theme.colors.textNeutral9)
+                .foregroundStyle(DSTopAppBarColors.title(surface: theme.colors.surface(surface)))
             Spacer()
             _actions
         }
@@ -239,7 +240,7 @@ public struct DSTopAppBar<CenterContent: View, Actions: View>: View {
             Text(_title ?? "")
                 .font(theme.typography.h5.font)
                 .tracking(theme.typography.h5.tracking)
-                .foregroundStyle(theme.colors.textNeutral9)
+                .foregroundStyle(DSTopAppBarColors.title(surface: theme.colors.surface(surface)))
             Spacer()
             _actions
         }
@@ -266,7 +267,7 @@ public struct DSTopAppBar<CenterContent: View, Actions: View>: View {
             Text(_title ?? "")
                 .font(theme.typography.h4.font)
                 .tracking(theme.typography.h4.tracking)
-                .foregroundStyle(theme.colors.textNeutral9)
+                .foregroundStyle(DSTopAppBarColors.title(surface: theme.colors.surface(surface)))
             Spacer()
         }
         .padding(.horizontal, theme.spacing.md)
@@ -280,7 +281,7 @@ public struct DSTopAppBar<CenterContent: View, Actions: View>: View {
             Text(_title ?? "")
                 .font(theme.typography.h3.font)
                 .tracking(theme.typography.h3.tracking)
-                .foregroundStyle(theme.colors.textNeutral9)
+                .foregroundStyle(DSTopAppBarColors.title(surface: theme.colors.surface(surface)))
             Spacer()
         }
         .padding(.horizontal, theme.spacing.md)
@@ -359,7 +360,7 @@ public struct DSTopAppBar<CenterContent: View, Actions: View>: View {
                 Text(_title ?? "")
                     .font(theme.typography.h5.font)
                     .tracking(theme.typography.h5.tracking)
-                    .foregroundStyle(theme.colors.textNeutral9)
+                    .foregroundStyle(DSTopAppBarColors.title(surface: theme.colors.surface(surface)))
             }
 
             Spacer()
@@ -391,4 +392,8 @@ public struct DSTopAppBar<CenterContent: View, Actions: View>: View {
         }
         .buttonStyle(.plain)
     }
+}
+
+public enum DSTopAppBarColors {
+    public static func title(surface: DSSurfaceColors) -> Color { surface.text }
 }

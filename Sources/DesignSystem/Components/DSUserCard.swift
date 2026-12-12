@@ -119,6 +119,7 @@ public struct DSUserCard: View {
             }
             .padding(theme.spacing.xl)
         }
+        .cardSurface(DSUserCardColors.surface)
         .cardPadding(0)
     }
 
@@ -130,7 +131,7 @@ public struct DSUserCard: View {
                 Text(_name)
                     .font(theme.typography.h4.font)
                     .tracking(theme.typography.h4.tracking)
-                    .foregroundStyle(theme.colors.textNeutral9)
+                    .foregroundStyle(DSUserCardColors.text(surface: theme.colors.surface(DSUserCardColors.surface)))
                     .frame(maxWidth: .infinity, alignment: .leading)
 
                 if _bio != nil {
@@ -157,7 +158,7 @@ public struct DSUserCard: View {
              + Text(" ") + Text(_readMoreLabel)
                 .font(theme.typography.label.font)
                 .tracking(theme.typography.label.tracking))
-            .foregroundStyle(theme.colors.textNeutral9)
+            .foregroundStyle(DSUserCardColors.text(surface: theme.colors.surface(DSUserCardColors.surface)))
             .frame(maxWidth: .infinity, alignment: .leading)
         }
     }
@@ -173,12 +174,12 @@ public struct DSUserCard: View {
                     Text(stat.value)
                         .font(theme.typography.largeSemiBold.font)
                         .tracking(theme.typography.largeSemiBold.tracking)
-                        .foregroundStyle(theme.colors.textNeutral9)
+                        .foregroundStyle(DSUserCardColors.text(surface: theme.colors.surface(DSUserCardColors.surface)))
 
                     Text(stat.label)
                         .font(theme.typography.smallRegular.font)
                         .tracking(theme.typography.smallRegular.tracking)
-                        .foregroundStyle(theme.colors.textNeutral9.opacity(0.75))
+                        .foregroundStyle(DSUserCardColors.statLabel(surface: theme.colors.surface(DSUserCardColors.surface)))
                 }
                 .fixedSize(horizontal: true, vertical: false)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -195,4 +196,10 @@ public struct DSUserCard: View {
             }
         }
     }
+}
+
+public enum DSUserCardColors {
+    public static let surface: DSSurface = .card
+    public static func text(surface: DSSurfaceColors) -> Color { surface.text }
+    public static func statLabel(surface: DSSurfaceColors) -> Color { surface.dim }
 }

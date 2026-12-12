@@ -32,6 +32,7 @@ public struct DSWeatherChartData: Identifiable {
 /// ```
 public struct DSWeatherChart: View {
     @Environment(\.theme) private var theme
+    @Environment(\.dsSurface) private var surface
 
     private let _data: [DSWeatherChartData]
     private var _linePoints: [DSLineChartPoint] = []
@@ -139,7 +140,7 @@ public struct DSWeatherChart: View {
                 Text(item.value)
                     .font(.system(size: 12, weight: .semibold))
                     .tracking(-0.24)
-                    .foregroundStyle(theme.colors.textNeutral8)
+                    .foregroundStyle(DSWeatherChartColors.label(surface: theme.colors.surface(surface)))
                     .frame(maxWidth: .infinity)
             }
         }
@@ -174,7 +175,7 @@ public struct DSWeatherChart: View {
                     Text(item.label)
                         .font(.system(size: 12, weight: .semibold))
                         .tracking(-0.24)
-                        .foregroundStyle(theme.colors.textNeutral8)
+                        .foregroundStyle(DSWeatherChartColors.label(surface: theme.colors.surface(surface)))
                 }
                 .frame(maxWidth: .infinity)
             }
@@ -207,4 +208,8 @@ public struct DSWeatherChart: View {
         }
         return _barColor ?? theme.colors.borderNeutral95
     }
+}
+
+public enum DSWeatherChartColors {
+    public static func label(surface: DSSurfaceColors) -> Color { surface.supporting }
 }

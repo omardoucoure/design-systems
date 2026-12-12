@@ -36,13 +36,14 @@ public struct DSSemiCircularGaugeSegment {
 /// .gaugeStrokeWidth(16)
 /// ```
 public enum DSSemiCircularGaugeColors {
-    public static func dot(override: Color?, colors: ColorTokens) -> Color {
-        override ?? colors.textNeutral9.opacity(colors.textOpacity50)
+    public static func dot(override: Color?, surface: DSSurfaceColors, colors: ColorTokens) -> Color {
+        override ?? surface.text.opacity(colors.textOpacity50)
     }
 }
 
 public struct DSSemiCircularGauge<Content: View>: View {
     @Environment(\.theme) private var theme
+    @Environment(\.dsSurface) private var surface
     private let _segments: [DSSemiCircularGaugeSegment]
     private let _content: Content
     private var _dotCount: Int = 9
@@ -160,7 +161,7 @@ public struct DSSemiCircularGauge<Content: View>: View {
 
         // 1. Draw dots evenly along the arc
         if _dotCount > 1 {
-            let resolvedDotColor = DSSemiCircularGaugeColors.dot(override: _dotColor, colors: theme.colors)
+            let resolvedDotColor = DSSemiCircularGaugeColors.dot(override: _dotColor, surface: theme.colors.surface(surface), colors: theme.colors)
             let dotStep = arcSpan / CGFloat(_dotCount - 1)
             for i in 0..<_dotCount {
                 let angleDeg = startAngle + CGFloat(i) * dotStep

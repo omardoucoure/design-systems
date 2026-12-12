@@ -1,7 +1,12 @@
 import SwiftUI
 
+public enum DSRatingColors {
+    public static func label(surface: DSSurfaceColors) -> Color { surface.supporting }
+}
+
 public struct DSRating: View {
     @Environment(\.theme) private var theme
+    @Environment(\.dsSurface) private var surface
 
     private let value: Double
     private let total: Int
@@ -32,7 +37,7 @@ public struct DSRating: View {
                 Text(_label)
                     .font(theme.typography.small.font)
                     .tracking(theme.typography.small.tracking)
-                    .foregroundStyle(theme.colors.textNeutral8)
+                    .foregroundStyle(DSRatingColors.label(surface: theme.colors.surface(surface)))
                     .padding(.leading, theme.spacing.xxs)
             }
         }

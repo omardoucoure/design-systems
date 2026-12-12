@@ -5,8 +5,21 @@ public enum DSPagerEntry: Equatable {
     case ellipsis
 }
 
+public enum DSNumericPagerColors {
+    public static func page(active: Bool, surface: DSSurfaceColors, colors: ColorTokens) -> Color {
+        active ? colors.textNeutral05 : surface.text
+    }
+
+    public static func arrow(enabled: Bool, surface: DSSurfaceColors, colors: ColorTokens) -> Color {
+        enabled ? surface.text : colors.textNeutral3
+    }
+
+    public static func ellipsis(surface: DSSurfaceColors) -> Color { surface.supporting }
+}
+
 public struct DSNumericPager: View {
     @Environment(\.theme) private var theme
+    @Environment(\.dsSurface) private var surface
 
     @Binding private var current: Int
     private let total: Int
@@ -29,7 +42,7 @@ public struct DSNumericPager: View {
                 case .ellipsis:
                     Text("…")
                         .font(theme.typography.caption.font)
-                        .foregroundStyle(theme.colors.textNeutral8)
+                        .foregroundStyle(DSNumericPagerColors.ellipsis(surface: theme.colors.surface(surface)))
                         .frame(minWidth: 36, minHeight: 36)
                 }
             }
@@ -62,7 +75,7 @@ public struct DSNumericPager: View {
             Text("\(page)")
                 .font(theme.typography.caption.font)
                 .tracking(theme.typography.caption.tracking)
-                .foregroundStyle(isActive ? theme.colors.textNeutral05 : theme.colors.textNeutral9)
+                .foregroundStyle(DSNumericPagerColors.page(active: isActive, surface: theme.colors.surface(surface), colors: theme.colors))
                 .frame(minWidth: 36, minHeight: 36)
                 .background(isActive ? theme.colors.surfacePrimary100 : Color.clear)
                 .clipShape(RoundedRectangle(cornerRadius: theme.radius.md))
@@ -77,7 +90,7 @@ public struct DSNumericPager: View {
                 .renderingMode(.template)
                 .scaledToFit()
                 .frame(width: theme.spacing.md, height: theme.spacing.md)
-                .foregroundStyle(enabled ? theme.colors.textNeutral9 : theme.colors.textNeutral3)
+                .foregroundStyle(DSNumericPagerColors.arrow(enabled: enabled, surface: theme.colors.surface(surface), colors: theme.colors))
                 .frame(width: 36, height: 36)
                 .contentShape(Rectangle())
         }

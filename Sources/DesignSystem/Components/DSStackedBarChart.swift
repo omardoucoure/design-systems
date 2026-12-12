@@ -36,6 +36,7 @@ public struct DSStackedBarChartColumn {
 /// ```
 public struct DSStackedBarChart: View {
     @Environment(\.theme) private var theme
+    @Environment(\.dsSurface) private var surface
 
     private let columns: [DSStackedBarChartColumn]
     var _timeLabels: [LocalizedStringKey] = []
@@ -112,7 +113,7 @@ public struct DSStackedBarChart: View {
                         Text(label)
                             .font(theme.typography.bodyRegular.font)
                             .tracking(theme.typography.bodyRegular.tracking)
-                            .foregroundStyle(theme.colors.textNeutral9)
+                            .foregroundStyle(DSStackedBarChartColors.timeLabel(surface: theme.colors.surface(surface)))
                             .frame(maxWidth: .infinity)
                             .padding(theme.spacing.md)
                     }
@@ -120,4 +121,8 @@ public struct DSStackedBarChart: View {
             }
         }
     }
+}
+
+public enum DSStackedBarChartColors {
+    public static func timeLabel(surface: DSSurfaceColors) -> Color { surface.text }
 }

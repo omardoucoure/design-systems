@@ -1,5 +1,9 @@
 import SwiftUI
 
+public enum DSSelectableCardColors {
+    public static let surface: DSSurface = .card
+}
+
 /// A themed single-select option row: a card with a leading label and a trailing
 /// check indicator. When selected it draws a 2pt inset ring in the secondary color
 /// and switches the label to a semibold weight.
@@ -39,8 +43,9 @@ public struct DSSelectableCard: View {
                     .allowsHitTesting(false)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
+            .environment(\.dsSurface, DSSelectableCardColors.surface)
             .padding(theme.spacing.lg)
-            .background(theme.colors.surfaceNeutral2, in: RoundedRectangle(cornerRadius: theme.radius.xl))
+            .background(theme.colors.surface(DSSelectableCardColors.surface).background, in: RoundedRectangle(cornerRadius: theme.radius.xl))
             .overlay(
                 RoundedRectangle(cornerRadius: theme.radius.xl)
                     .strokeBorder(ring, lineWidth: isSelected ? 2 : 0)

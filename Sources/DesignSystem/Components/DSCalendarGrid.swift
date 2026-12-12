@@ -31,6 +31,7 @@ public enum DSCalendarGridMode: Sendable {
 /// ```
 public struct DSCalendarGrid: View {
     @Environment(\.theme) private var theme
+    @Environment(\.dsSurface) private var surface
 
     // Core (required)
     @Binding private var _displayedMonth: Date
@@ -267,7 +268,7 @@ public struct DSCalendarGrid: View {
                 Text(day)
                     .font(theme.typography.body.font)
                     .tracking(theme.typography.body.tracking)
-                    .foregroundStyle(theme.colors.textNeutral9.opacity(theme.colors.textOpacity75))
+                    .foregroundStyle(DSCalendarGridColors.weekday(surface: theme.colors.surface(surface)))
                     .frame(maxWidth: .infinity)
                     .frame(height: theme.spacing.xxxl)
             }
@@ -303,6 +304,13 @@ public struct DSCalendarGrid: View {
     private func dateCell(dayDate: Date?) -> some View {
         let day = dayDate.map { calendar.component(.day, from: $0) }
         let isHighlighted = dayDate.map { isDateHighlighted($0) } ?? false
+        let isInRange = dayDate.map { isDateInRange($0) } ?? false
+        let dayColor = DSCalendarGridColors.day(
+            highlighted: isHighlighted,
+            inRange: isInRange,
+            surface: theme.colors.surface(surface),
+            colors: theme.colors
+        )
         return Button {
             guard let dayDate else { return }
             handleDateTap(dayDate)
@@ -318,7 +326,7 @@ public struct DSCalendarGrid: View {
                     Text("\(day)")
                         .font(theme.typography.body.font)
                         .tracking(theme.typography.body.tracking)
-                        .foregroundStyle(theme.colors.textNeutral9)
+                        .foregroundStyle(dayColor)
                 }
             }
             .frame(maxWidth: .infinity)

@@ -33,6 +33,7 @@ public struct DSHorizontalBarChartData: Identifiable {
 /// ```
 public struct DSHorizontalBarChart: View {
     @Environment(\.theme) private var theme
+    @Environment(\.dsSurface) private var surface
 
     private let data: [DSHorizontalBarChartData]
     var _leftColor: Color?
@@ -121,7 +122,7 @@ public struct DSHorizontalBarChart: View {
                 Text(item.label)
                     .font(.system(size: 10, weight: .semibold))
                     .tracking(-0.2)
-                    .foregroundStyle(theme.colors.textNeutral9)
+                    .foregroundStyle(DSHorizontalBarChartColors.label(surface: theme.colors.surface(surface)))
                     .frame(width: _labelWidth, height: _barHeight)
             }
         }
@@ -142,4 +143,8 @@ public struct DSHorizontalBarChart: View {
         }
         .frame(maxWidth: .infinity)
     }
+}
+
+public enum DSHorizontalBarChartColors {
+    public static func label(surface: DSSurfaceColors) -> Color { surface.text }
 }

@@ -75,8 +75,10 @@ Rules:
 
 Rules:
 1. Cards are full width, or half width in a two-column row with a 12 gap. On regular width (iPad, desktop) the same tokens apply inside a readable column; cards pair into two columns, they do not grow their padding.
-2. Padding is uniform on all four sides unless the component says otherwise.
-3. Every value is a token; an off-scale value is a question, not a rounding.
+2. Columns: compact width (phone) = 1 column. Regular width = 2 columns. Full width on regular width is reserved for the hero card and for lists or content that needs the width (a lesson, a long list). Every other card is half width.
+3. Order cards so half-width cards come in pairs. A half-width card left alone in its row stretches to full width and leaves empty space: move it next to another half card instead.
+4. Padding is uniform on all four sides unless the component says otherwise.
+5. Every value is a token; an off-scale value is a question, not a rounding.
 
 ## 5. Buttons
 
@@ -128,4 +130,5 @@ Stat card anatomy: title `h4` + one semantic tag badge (delta) in a row, caption
 | Sizes per screen | 4 to 6, all from section 3 roles |
 | Card padding / gap | 32 / 24 (compact 24) |
 | Primary action | one `filledA`, Big |
+| Columns | 1 on phone, 2 on regular width, no lone half card |
 | Values | all tokens, no literals |

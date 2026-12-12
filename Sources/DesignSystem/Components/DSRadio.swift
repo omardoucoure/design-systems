@@ -13,6 +13,7 @@ import SwiftUI
 /// ```
 public struct DSRadio: View {
     @Environment(\.theme) private var theme
+    @Environment(\.dsSurface) private var surface
 
     private let isSelected: Bool
     private let action: () -> Void
@@ -97,15 +98,20 @@ public struct DSRadio: View {
                 Text(_label)
                     .font(theme.typography.bodyRegular.font)
                     .tracking(theme.typography.bodyRegular.tracking)
-                    .foregroundStyle(theme.colors.textNeutral9)
+                    .foregroundStyle(DSRadioColors.label(surface: theme.colors.surface(surface)))
             }
 
             if let _description {
                 Text(_description)
                     .font(theme.typography.caption.font)
                     .tracking(theme.typography.caption.tracking)
-                    .foregroundStyle(theme.colors.textNeutral8)
+                    .foregroundStyle(DSRadioColors.description(surface: theme.colors.surface(surface)))
             }
         }
     }
+}
+
+public enum DSRadioColors {
+    public static func label(surface: DSSurfaceColors) -> Color { surface.text }
+    public static func description(surface: DSSurfaceColors) -> Color { surface.supporting }
 }

@@ -22,6 +22,7 @@ import SwiftUI
 /// ```
 public struct DSProductCard: View {
     @Environment(\.theme) private var theme
+    @Environment(\.dsSurface) private var surface
 
     // Core params (init)
     private let _image: String
@@ -112,12 +113,12 @@ public struct DSProductCard: View {
                     Text(_brand)
                         .font(theme.typography.label.font)
                         .tracking(theme.typography.label.tracking)
-                        .foregroundStyle(theme.colors.textNeutral9)
+                        .foregroundStyle(DSProductCardColors.text(surface: theme.colors.surface(surface)))
 
                     Text(_subtitle)
                         .font(theme.typography.tiny.font)
                         .tracking(theme.typography.tiny.tracking)
-                        .foregroundStyle(theme.colors.textNeutral9)
+                        .foregroundStyle(DSProductCardColors.text(surface: theme.colors.surface(surface)))
                 }
 
                 // Price
@@ -125,14 +126,13 @@ public struct DSProductCard: View {
                     Text(_price)
                         .font(theme.typography.label.font)
                         .tracking(theme.typography.label.tracking)
-                        .foregroundStyle(theme.colors.textNeutral9)
+                        .foregroundStyle(DSProductCardColors.text(surface: theme.colors.surface(surface)))
 
                     if let originalPrice = _originalPrice {
                         Text(originalPrice)
                             .font(theme.typography.tinyRegular.font)
                             .tracking(theme.typography.tinyRegular.tracking)
-                            .foregroundStyle(theme.colors.textNeutral9)
-                            .opacity(0.75)
+                            .foregroundStyle(DSProductCardColors.originalPrice(surface: theme.colors.surface(surface)))
                             .strikethrough()
                     }
 
@@ -146,4 +146,9 @@ public struct DSProductCard: View {
         }
         .padding(.bottom, theme.spacing.sm)
     }
+}
+
+public enum DSProductCardColors {
+    public static func text(surface: DSSurfaceColors) -> Color { surface.text }
+    public static func originalPrice(surface: DSSurfaceColors) -> Color { surface.dim }
 }

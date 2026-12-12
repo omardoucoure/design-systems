@@ -26,6 +26,7 @@ public struct DSLollipopChartItem {
 /// ```
 public struct DSLollipopChart: View {
     @Environment(\.theme) private var theme
+    @Environment(\.dsSurface) private var surface
 
     private let data: [DSLollipopChartItem]
     var _highlightIndex: Int?
@@ -83,7 +84,7 @@ public struct DSLollipopChart: View {
                         Text(highlightLabel)
                             .font(theme.typography.largeSemiBold.font)
                             .tracking(theme.typography.largeSemiBold.tracking)
-                            .foregroundStyle(theme.colors.textNeutral8)
+                            .foregroundStyle(DSLollipopChartColors.label(surface: theme.colors.surface(surface)))
                     }
 
                     // Circle + stem
@@ -103,7 +104,7 @@ public struct DSLollipopChart: View {
                     Text(item.label)
                         .font(theme.typography.tiny.font)
                         .tracking(theme.typography.tiny.tracking)
-                        .foregroundStyle(theme.colors.textNeutral8)
+                        .foregroundStyle(DSLollipopChartColors.label(surface: theme.colors.surface(surface)))
                         .rotationEffect(.degrees(-90))
                         .frame(width: 15, height: 20)
                 }
@@ -112,4 +113,8 @@ public struct DSLollipopChart: View {
         }
         .frame(height: maxHeight + 80)
     }
+}
+
+public enum DSLollipopChartColors {
+    public static func label(surface: DSSurfaceColors) -> Color { surface.supporting }
 }

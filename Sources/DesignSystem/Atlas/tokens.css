@@ -316,7 +316,7 @@
   --text-muted:     var(--n-6);
   --text-faint:     var(--n-7);
   --text-on-primary:var(--n-9);
-  --text-on-accent: var(--n-0_5);
+  --text-on-accent: var(--n-3);
   --text-inverse:   var(--n-9);
 
   --border-subtle:  var(--n-8_5);

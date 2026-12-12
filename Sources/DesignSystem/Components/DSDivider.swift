@@ -43,6 +43,7 @@ public enum DSDividerStyle {
 /// ```
 public struct DSDivider: View {
     @Environment(\.theme) private var theme
+    @Environment(\.dsSurface) private var surface
 
     private var _style: DSDividerStyle = .fullBleed
     private var _color: Color?
@@ -94,7 +95,7 @@ public struct DSDivider: View {
                 Text(text)
                     .font(theme.typography.caption.font)
                     .tracking(theme.typography.caption.tracking)
-                    .foregroundStyle(theme.colors.textNeutral9)
+                    .foregroundStyle(DSDividerColors.subheader(surface: theme.colors.surface(surface)))
                     .padding(.horizontal, theme.spacing.md)
                     .padding(.bottom, theme.spacing.sm)
             }
@@ -113,7 +114,7 @@ public struct DSDivider: View {
                 Text(text)
                     .font(theme.typography.small.font)
                     .tracking(theme.typography.small.tracking)
-                    .foregroundStyle(theme.colors.textNeutral8)
+                    .foregroundStyle(DSDividerColors.label(surface: theme.colors.surface(surface)))
                     .fixedSize()
                 dividerLine
             }
@@ -141,4 +142,9 @@ private struct Line: Shape {
         path.addLine(to: CGPoint(x: rect.width, y: rect.midY))
         return path
     }
+}
+
+public enum DSDividerColors {
+    public static func subheader(surface: DSSurfaceColors) -> Color { surface.text }
+    public static func label(surface: DSSurfaceColors) -> Color { surface.supporting }
 }

@@ -31,6 +31,7 @@ public enum DSSegmentedPickerStyle: Sendable {
 /// ```
 public struct DSSegmentedPicker: View {
     @Environment(\.theme) private var theme
+    @Environment(\.dsSurface) private var surface
     @Namespace private var segmentAnimation
 
     // Core (required)
@@ -220,7 +221,7 @@ public struct DSSegmentedPicker: View {
                     Text(items[index])
                         .font(theme.typography.label.font)
                         .tracking(theme.typography.label.tracking)
-                        .foregroundStyle(theme.colors.textNeutral9)
+                        .foregroundStyle(DSSegmentedPickerColors.underlineLabel(surface: theme.colors.surface(surface)))
                         .opacity(isSelected ? 1.0 : 0.5)
                         .frame(maxWidth: .infinity)
                         .frame(height: theme.spacing.xxxl)
@@ -277,4 +278,8 @@ public struct DSPageControl: View {
         }
         .animation(.easeInOut(duration: 0.2), value: currentIndex)
     }
+}
+
+public enum DSSegmentedPickerColors {
+    public static func underlineLabel(surface: DSSurfaceColors) -> Color { surface.text }
 }

@@ -84,7 +84,7 @@ public struct DSMetricCard<Content: View>: View {
 
     public var body: some View {
         let bg = _background ?? theme.colors.surfaceNeutral2
-        let fg = _foreground ?? theme.colors.textNeutral9
+        let fg = _foreground ?? theme.colors.surface(DSSurface.matching(bg, in: theme.colors)).text
 
         DSCard {
             VStack(alignment: .leading, spacing: theme.spacing.lg) {

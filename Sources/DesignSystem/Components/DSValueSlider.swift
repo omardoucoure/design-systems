@@ -1,7 +1,12 @@
 import SwiftUI
 
+public enum DSValueSliderColors {
+    public static func rangeLabel(surface: DSSurfaceColors) -> Color { surface.supporting }
+}
+
 public struct DSValueSlider: View {
     @Environment(\.theme) private var theme
+    @Environment(\.dsSurface) private var surface
 
     @Binding private var value: Int?
     private let range: ClosedRange<Int>
@@ -62,13 +67,13 @@ public struct DSValueSlider: View {
                     if let _minLabel {
                         Text(_minLabel)
                             .typographyStyle(theme.typography.small)
-                            .foregroundStyle(theme.colors.textNeutral8)
+                            .foregroundStyle(DSValueSliderColors.rangeLabel(surface: theme.colors.surface(surface)))
                     }
                     Spacer(minLength: 0)
                     if let _maxLabel {
                         Text(_maxLabel)
                             .typographyStyle(theme.typography.small)
-                            .foregroundStyle(theme.colors.textNeutral8)
+                            .foregroundStyle(DSValueSliderColors.rangeLabel(surface: theme.colors.surface(surface)))
                     }
                 }
             }

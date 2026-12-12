@@ -164,7 +164,8 @@ public struct DSListItem<Leading: View, Trailing: View>: View {
         .padding(.horizontal, theme.components.listItem.horizontalPadding)
         .padding(.vertical, theme.components.listItem.verticalPadding)
         .frame(minHeight: theme.components.listItem.minHeight)
-        .background(theme.colors.surfaceNeutral2)
+        .environment(\.dsSurface, DSListItemColors.surface)
+        .background(theme.colors.surface(DSListItemColors.surface).background)
 
         if let _action {
             Button(action: _action) { content }
@@ -317,4 +318,8 @@ extension DSListItem where Leading == AnyView, Trailing == AnyView {
             self._trailing = AnyView(EmptyView())
         }
     }
+}
+
+public enum DSListItemColors {
+    public static let surface: DSSurface = .card
 }

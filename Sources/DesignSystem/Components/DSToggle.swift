@@ -13,6 +13,7 @@ import SwiftUI
 /// ```
 public struct DSToggle: View {
     @Environment(\.theme) private var theme
+    @Environment(\.dsSurface) private var surface
 
     @Binding private var isOn: Bool
     private var _label: LocalizedStringKey?
@@ -61,14 +62,14 @@ public struct DSToggle: View {
                         Text(_label)
                             .font(theme.typography.bodySemiBold.font)
                             .tracking(theme.typography.bodySemiBold.tracking)
-                            .foregroundStyle(theme.colors.textNeutral9)
+                            .foregroundStyle(DSToggleColors.label(surface: theme.colors.surface(surface)))
                     }
 
                     if let _description {
                         Text(_description)
                             .font(theme.typography.bodyRegular.font)
                             .tracking(theme.typography.bodyRegular.tracking)
-                            .foregroundStyle(theme.colors.textNeutral9)
+                            .foregroundStyle(DSToggleColors.description(surface: theme.colors.surface(surface)))
                     }
                 }
 
@@ -100,4 +101,9 @@ public struct DSToggle: View {
         }
         .buttonStyle(.plain)
     }
+}
+
+public enum DSToggleColors {
+    public static func label(surface: DSSurfaceColors) -> Color { surface.text }
+    public static func description(surface: DSSurfaceColors) -> Color { surface.text }
 }

@@ -56,7 +56,7 @@ final class DSStepRailSpecTests: XCTestCase {
     func testMarkerContentStaysLegibleOnEveryFill() {
         XCTAssertEqual(DSStepRail.State.markerForeground(.active, theme: theme), theme.colors.textNeutral05)
         XCTAssertEqual(DSStepRail.State.markerForeground(.done, theme: theme), theme.colors.textNeutral05)
-        XCTAssertEqual(DSStepRail.State.markerForeground(.upcoming, theme: theme), theme.colors.textNeutral6)
+        XCTAssertEqual(DSStepRail.State.markerForeground(.upcoming, theme: theme), theme.colors.surface(.inset).dim)
     }
 
     func testOnlyTheActiveLabelIsEmphasised() {

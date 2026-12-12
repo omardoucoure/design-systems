@@ -16,6 +16,7 @@ import SwiftUI
 /// ```
 public struct DSCheckbox: View {
     @Environment(\.theme) private var theme
+    @Environment(\.dsSurface) private var surface
 
     @Binding private var isOn: Bool
     private var _label: LocalizedStringKey?
@@ -114,15 +115,20 @@ public struct DSCheckbox: View {
                 Text(_label)
                     .font(style.font)
                     .tracking(style.tracking)
-                    .foregroundStyle(theme.colors.textNeutral9)
+                    .foregroundStyle(DSCheckboxColors.label(surface: theme.colors.surface(surface)))
             }
 
             if let _description {
                 Text(_description)
                     .font(theme.typography.bodyRegular.font)
                     .tracking(theme.typography.bodyRegular.tracking)
-                    .foregroundStyle(theme.colors.textNeutral9)
+                    .foregroundStyle(DSCheckboxColors.description(surface: theme.colors.surface(surface)))
             }
         }
     }
+}
+
+public enum DSCheckboxColors {
+    public static func label(surface: DSSurfaceColors) -> Color { surface.text }
+    public static func description(surface: DSSurfaceColors) -> Color { surface.text }
 }

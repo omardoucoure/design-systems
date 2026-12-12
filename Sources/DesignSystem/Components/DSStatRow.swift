@@ -14,12 +14,12 @@ public struct DSStatItem: Identifiable {
 }
 
 public enum DSStatRowColors {
-    public static func label(foreground: Color?, colors: ColorTokens) -> Color {
-        (foreground ?? colors.textNeutral9).opacity(colors.textOpacity50)
+    public static func label(foreground: Color?, surface: DSSurfaceColors, colors: ColorTokens) -> Color {
+        (foreground ?? surface.text).opacity(colors.textOpacity50)
     }
 
-    public static func divider(override: Color?, foreground: Color?, colors: ColorTokens) -> Color {
-        override ?? foreground ?? colors.textNeutral9
+    public static func divider(override: Color?, foreground: Color?, surface: DSSurfaceColors) -> Color {
+        override ?? foreground ?? surface.text
     }
 }
 
@@ -37,6 +37,7 @@ public enum DSStatRowColors {
 /// ```
 public struct DSStatRow<ValueContent: View>: View {
     @Environment(\.theme) private var theme
+    @Environment(\.dsSurface) private var surface
 
     private let _items: [DSStatItem]
     private let _valueContent: (DSStatItem) -> ValueContent
@@ -92,14 +93,14 @@ public struct DSStatRow<ValueContent: View>: View {
                     Text(item.label)
                         .font(theme.typography.tiny.font)
                         .tracking(theme.typography.tiny.tracking)
-                        .foregroundStyle(DSStatRowColors.label(foreground: _foreground, colors: theme.colors))
+                        .foregroundStyle(DSStatRowColors.label(foreground: _foreground, surface: theme.colors.surface(surface), colors: theme.colors))
                 }
                 .padding(theme.spacing.md)
                 .frame(maxWidth: .infinity)
 
                 if index < _items.count - 1 {
                     Rectangle()
-                        .fill(DSStatRowColors.divider(override: _dividerColor, foreground: _foreground, colors: theme.colors))
+                        .fill(DSStatRowColors.divider(override: _dividerColor, foreground: _foreground, surface: theme.colors.surface(surface)))
                         .frame(width: theme.borders.widthSm)
                 }
             }

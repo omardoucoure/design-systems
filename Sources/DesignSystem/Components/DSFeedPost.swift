@@ -45,6 +45,7 @@ public struct DSFeedPostImage: Identifiable {
 /// ```
 public struct DSFeedPost: View {
     @Environment(\.theme) private var theme
+    @Environment(\.dsSurface) private var surface
 
     // Core params (init)
     private let _avatar: String
@@ -177,12 +178,12 @@ public struct DSFeedPost: View {
                     Text(_name)
                         .font(theme.typography.h6.font)
                         .tracking(theme.typography.h6.tracking)
-                        .foregroundStyle(theme.colors.textNeutral9)
+                        .foregroundStyle(DSFeedPostColors.name(surface: theme.colors.surface(surface)))
 
                     Text(_time)
                         .font(theme.typography.small.font)
                         .tracking(theme.typography.small.tracking)
-                        .foregroundStyle(theme.colors.textNeutral9.opacity(0.5))
+                        .foregroundStyle(DSFeedPostColors.time(surface: theme.colors.surface(surface), colors: theme.colors))
                 }
             }
 
@@ -296,5 +297,12 @@ public struct DSFeedPost: View {
                 _onAdd?()
             }.buttonStyle(.filledA).buttonSize(.medium).icon(.plus)
         }
+    }
+}
+
+public enum DSFeedPostColors {
+    public static func name(surface: DSSurfaceColors) -> Color { surface.text }
+    public static func time(surface: DSSurfaceColors, colors: ColorTokens) -> Color {
+        surface.text.opacity(colors.textOpacity50)
     }
 }

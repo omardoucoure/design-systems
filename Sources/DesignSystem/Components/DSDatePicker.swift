@@ -114,8 +114,9 @@ public struct DSDatePicker: View {
             calendarView
             actionButtons
         }
+        .environment(\.dsSurface, DSDatePickerColors.surface)
         .padding(theme.spacing.md)
-        .background(theme.colors.surfaceNeutral2)
+        .background(theme.colors.surface(DSDatePickerColors.surface).background)
         .clipShape(RoundedRectangle(cornerRadius: theme.radius.xl))
         .onAppear {
             startText = Self.displayFormatter.string(from: _startDate.wrappedValue)
@@ -214,4 +215,8 @@ public struct DSDatePicker: View {
             }.buttonStyle(.filledC)
         }
     }
+}
+
+public enum DSDatePickerColors {
+    public static let surface: DSSurface = .card
 }

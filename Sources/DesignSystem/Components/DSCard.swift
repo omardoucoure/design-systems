@@ -33,6 +33,7 @@ public struct DSCard<Content: View>: View {
 
     // Configurable via modifiers (all have defaults)
     private var _background: Color?
+    private var _surface: DSSurface?
     private var _radius: CGFloat?
     private var _padding: CGFloat?
     private var _clipsContent: Bool = true
@@ -68,6 +69,12 @@ public struct DSCard<Content: View>: View {
         return copy
     }
 
+    public func cardSurface(_ surface: DSSurface) -> Self {
+        var copy = self
+        copy._surface = surface
+        return copy
+    }
+
     public func cardRadius(_ radius: CGFloat) -> Self {
         var copy = self
         copy._radius = radius
@@ -89,7 +96,10 @@ public struct DSCard<Content: View>: View {
     // MARK: - Body
 
     public var body: some View {
+        let surface = resolvedSurface
         let shaped = content
+            .environment(\.dsSurface, surface)
+            .foregroundStyle(theme.colors.surface(surface).text)
             .padding(resolvedPadding)
             .background(
                 RoundedRectangle(cornerRadius: resolvedRadius)
@@ -102,8 +112,12 @@ public struct DSCard<Content: View>: View {
         }
     }
 
+    private var resolvedSurface: DSSurface {
+        _surface ?? _background.map { DSSurface.matching($0, in: theme.colors) } ?? .card
+    }
+
     private var resolvedBackground: Color {
-        _background ?? theme.colors.surfaceNeutral2
+        _background ?? theme.colors.surface(resolvedSurface).background
     }
 
     private var resolvedRadius: CGFloat {

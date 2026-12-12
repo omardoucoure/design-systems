@@ -69,6 +69,7 @@ public struct DSNavigationMenuProfile {
 /// ```
 public struct DSNavigationMenu: View {
     @Environment(\.theme) private var theme
+    @Environment(\.dsSurface) private var surface
 
     // Core params (init)
     private let _items: [DSNavigationMenuItem]
@@ -138,7 +139,7 @@ public struct DSNavigationMenu: View {
                 Text(item.label)
                     .font(theme.typography.bodySemiBold.font)
                     .tracking(theme.typography.bodySemiBold.tracking)
-                    .foregroundStyle(theme.colors.textNeutral9)
+                    .foregroundStyle(DSNavigationMenuColors.title(surface: theme.colors.surface(surface)))
             }
             .padding(theme.spacing.md)
         }
@@ -179,15 +180,19 @@ public struct DSNavigationMenu: View {
                 Text(profile.name)
                     .font(theme.typography.bodySemiBold.font)
                     .tracking(theme.typography.bodySemiBold.tracking)
-                    .foregroundStyle(theme.colors.textNeutral9)
+                    .foregroundStyle(DSNavigationMenuColors.title(surface: theme.colors.surface(surface)))
 
                 Text(profile.subtitle)
                     .font(theme.typography.captionRegular.font)
                     .tracking(theme.typography.captionRegular.tracking)
-                    .foregroundStyle(theme.colors.textNeutral8)
-                    .opacity(0.75)
+                    .foregroundStyle(DSNavigationMenuColors.subtitle(surface: theme.colors.surface(surface)))
             }
         }
         .padding(theme.spacing.md)
     }
+}
+
+public enum DSNavigationMenuColors {
+    public static func title(surface: DSSurfaceColors) -> Color { surface.text }
+    public static func subtitle(surface: DSSurfaceColors) -> Color { surface.dim }
 }

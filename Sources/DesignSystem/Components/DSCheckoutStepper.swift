@@ -13,8 +13,13 @@ public struct DSCheckoutStep: Identifiable {
     }
 }
 
+public enum DSCheckoutStepperColors {
+    public static func label(surface: DSSurfaceColors) -> Color { surface.text }
+}
+
 public struct DSCheckoutStepper: View {
     @Environment(\.theme) private var theme
+    @Environment(\.dsSurface) private var surface
 
     private let steps: [DSCheckoutStep]
     private let currentIndex: Int
@@ -52,7 +57,7 @@ public struct DSCheckoutStepper: View {
             Text(step.label)
                 .font(theme.typography.smallSemiBold.font)
                 .tracking(theme.typography.smallSemiBold.tracking)
-                .foregroundStyle(theme.colors.textNeutral9)
+                .foregroundStyle(DSCheckoutStepperColors.label(surface: theme.colors.surface(surface)))
         }
     }
 

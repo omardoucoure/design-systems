@@ -1,6 +1,10 @@
 // figma-node: 87:100080
 import SwiftUI
 
+public enum DSCartRowColors {
+    public static let surface: DSSurface = .card
+}
+
 public struct DSCartRow<Media: View>: View {
     @Environment(\.theme) private var theme
 
@@ -51,8 +55,9 @@ public struct DSCartRow<Media: View>: View {
                 .tracking(theme.typography.bodyBold.tracking)
                 .foregroundStyle(theme.colors.textNeutral9)
         }
+        .environment(\.dsSurface, DSCartRowColors.surface)
         .padding(theme.spacing.sm)
-        .background(theme.colors.surfaceNeutral2)
+        .background(theme.colors.surface(DSCartRowColors.surface).background)
         .clipShape(RoundedRectangle(cornerRadius: theme.radius.xl))
     }
 }

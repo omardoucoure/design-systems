@@ -15,6 +15,7 @@ public struct DSDonutSegment: Identifiable {
 
 public struct DSDonutChart: View {
     @Environment(\.theme) private var theme
+    @Environment(\.dsSurface) private var surface
 
     private let segments: [DSDonutSegment]
     private let centerLabel: LocalizedStringKey
@@ -56,7 +57,7 @@ public struct DSDonutChart: View {
             Text(centerLabel)
                 .font(theme.typography.h6.font)
                 .tracking(theme.typography.h6.tracking)
-                .foregroundStyle(theme.colors.textNeutral9)
+                .foregroundStyle(DSDonutChartColors.text(surface: theme.colors.surface(surface)))
         }
         .frame(width: diameter, height: diameter)
         .padding(thickness / 2)
@@ -82,9 +83,13 @@ public struct DSDonutChart: View {
                     Text(segment.label)
                         .font(theme.typography.small.font)
                         .tracking(theme.typography.small.tracking)
-                        .foregroundStyle(theme.colors.textNeutral9)
+                        .foregroundStyle(DSDonutChartColors.text(surface: theme.colors.surface(surface)))
                 }
             }
         }
     }
+}
+
+public enum DSDonutChartColors {
+    public static func text(surface: DSSurfaceColors) -> Color { surface.text }
 }

@@ -9,7 +9,7 @@ final class SurfaceForegroundSpecTests: XCTestCase {
 
     func testStatLabelDefaultsToDimNeutralText() {
         XCTAssertEqual(
-            DSStatRowColors.label(foreground: nil, colors: light),
+            DSStatRowColors.label(foreground: nil, surface: light.surface(.card), colors: light),
             light.textNeutral9.opacity(light.textOpacity50)
         )
     }
@@ -17,26 +17,26 @@ final class SurfaceForegroundSpecTests: XCTestCase {
     func testStatLabelFollowsTheSurfaceForeground() {
         let onHero = dark.textNeutral05
         XCTAssertEqual(
-            DSStatRowColors.label(foreground: onHero, colors: dark),
+            DSStatRowColors.label(foreground: onHero, surface: dark.surface(.card), colors: dark),
             onHero.opacity(dark.textOpacity50)
         )
     }
 
     func testStatDividerFollowsTheSurfaceForeground() {
         let onHero = light.textNeutral05
-        XCTAssertEqual(DSStatRowColors.divider(override: nil, foreground: onHero, colors: light), onHero)
+        XCTAssertEqual(DSStatRowColors.divider(override: nil, foreground: onHero, surface: light.surface(.card)), onHero)
     }
 
     func testStatDividerOverrideWins() {
         XCTAssertEqual(
-            DSStatRowColors.divider(override: light.borderNeutral3, foreground: light.textNeutral05, colors: light),
+            DSStatRowColors.divider(override: light.borderNeutral3, foreground: light.textNeutral05, surface: light.surface(.card)),
             light.borderNeutral3
         )
     }
 
     func testGaugeDotDefaultsToDimNeutralTextToken() {
         XCTAssertEqual(
-            DSSemiCircularGaugeColors.dot(override: nil, colors: dark),
+            DSSemiCircularGaugeColors.dot(override: nil, surface: dark.surface(.card), colors: dark),
             dark.textNeutral9.opacity(dark.textOpacity50)
         )
     }
