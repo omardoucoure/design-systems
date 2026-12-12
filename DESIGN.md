@@ -84,6 +84,7 @@ Rules:
 | Screen side margin | 12 | `spacing.sm` | `--space-sm` |
 | Gap between cards and sections | 12 | `spacing.sm` | `--space-sm` |
 | Card padding | 32 (compact card 24) | `spacing.xl` (`spacing.lg`) | `--space-xl` (`--space-lg`) |
+| List rows inside a card | vertical 12 only; no side padding, the card padding is the inset | `spacing.sm` | `--space-sm` |
 | Gap between blocks inside a card | 24 (airy 32, tight 16) | `spacing.lg` | `--space-lg` |
 | Title to its caption | 4 | `spacing.xxs` | `--space-xxs` |
 | Card radius | 32 | `radius.xl` | `--radius-xl` |
