@@ -30,12 +30,12 @@ styles:
 
   filledB:
     background: theme.colors.surfacePrimary100
-    foreground: theme.colors.textNeutral0_5
+    foreground: theme.colors.textNeutral05
     use_when: Active state in primary-colored context (rare)
 
   filledC:
     background: theme.colors.surfacePrimary120
-    foreground: theme.colors.textNeutral0_5
+    foreground: theme.colors.textNeutral05
     use_when: Strong emphasis chip (very rare — check Figma carefully)
 
   neutral:

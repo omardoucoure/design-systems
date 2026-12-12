@@ -1,0 +1,131 @@
+# HaHo design rules
+
+How to compose screens from HaHo components. Every rule is measured from the designer's own example screens (298 phone screens, "300 App Screens" page of the HaHo Figma kit, 6,933 text layers, 1,982 buttons). These rules are applied by default on every screen, iOS, macOS and web. They are not discussed per screen and not guessed: if a case is not covered here, stop and ask, then add the rule here.
+
+Components define how one element looks. This file defines how elements combine: which background, which text colour on it, which spacing, which button size.
+
+## 1. Surfaces: which background for which use
+
+| Use | Swift | Web | Share in Figma |
+|---|---|---|---|
+| Screen / page | `surfaceNeutral05` | `--surface-page` | 289 / 298 screens |
+| Default card (almost every card) | `surfaceNeutral2` (DSCard default) | `--surface-card` / `.card` | 368 cards |
+| Nested tile inside a card, chart track on a neutral card | `surfaceNeutral3` | `--surface-inset` / `.card--inset` | 56 |
+| Hero card: the one block the screen is about (KPI, featured metric, player, profile header) | `surfacePrimary100` | `--surface-card-strong` / `.card--strong` | 190 |
+| Strong hero, selected segment | `surfacePrimary120` | | 32 |
+| Brand accent card (rare, promotional) | `surfaceSecondary100` | `--surface-card-accent` / `.card--accent` | 64 |
+
+Rules:
+1. At most one accent card (`surfacePrimary*`, `surfaceSecondary*`) per screen. 73% of the designer's screens have 0 or 1.
+2. The accent marks a whole block (card, CTA zone, header), never a row, a label or a section of text.
+3. `surfaceNeutral1`, `surfaceSecondary10`, `surfaceSecondary40`, `surfacePrimary80`, `surfaceHero*` are not designer surfaces. Do not use them as a background.
+4. Never pick a background for looks. A surface not in this table needs a new row here first.
+
+## 2. Text and icon colour: fixed by the surface
+
+The text colour is never chosen per label. It is read from the surface the label sits on.
+
+| Surface | Main text and icons | Supporting text | Dim text (captions, units, stat labels, timestamps) |
+|---|---|---|---|
+| `surfaceNeutral05`, `surfaceNeutral2`, `surfaceNeutral3` | `textNeutral9` | `textNeutral8` | `textNeutral9` at `textOpacity75` or `textOpacity50` |
+| `surfacePrimary100` | `textNeutral05` | `textNeutral05` at `textOpacity75` | `textNeutral05` at `textOpacity75` or `textOpacity50` |
+| `surfacePrimary120` | `textNeutral05` | `textNeutral3` | `textNeutral3` |
+| `surfaceSecondary100` | `textNeutral9` | `textNeutral9` at `textOpacity75` | `textNeutral9` at `textOpacity75` |
+| Button fills | the button's own label colour | | |
+
+Web: `--text-primary` / `--text-secondary` on neutral surfaces, `--text-on-primary` on `--surface-card-strong`, `--text-on-accent` on `--surface-card-accent`; dim text is the same variable with `opacity: .75` or `.5`.
+
+Rules:
+1. Dim text = the surface's text colour with lower opacity. Never a different grey. `textNeutral6`, `--text-muted`, `--text-faint` are not designer tokens: do not use them in new code.
+2. Never use `textOnHero` for card content: it stays light in dark mode. Use the pairing above; `textNeutral05` and `textNeutral9` flip with the surface, so a pairing correct in light stays correct in dark.
+3. Brand-coloured text (`textPrimary100`, `textSecondary100`) is not used for copy.
+4. A component placed on an accent card takes the card's foreground: labels, dividers, gauge dots and icons all follow it. A component that hardcodes a neutral text colour is a DS defect, fixed in the DS.
+
+## 3. Typography: one style per role
+
+| Role | Swift style | Size / weight |
+|---|---|---|
+| Screen title (top app bar) | `h5` | 20 Medium |
+| Card title | `h4`, or `largeSemiBold` for compact cards | 24 Medium / 18 SemiBold |
+| Hero number (one per screen, stats only) | `display1` / `display2` / `h1` | 56 / 48 / 40 |
+| Body copy | `body` | 16 Medium |
+| List title, Big/Medium button label | `bodySemiBold` | 16 SemiBold |
+| Label, Small button label | `label` | 14 SemiBold |
+| Supporting text | `captionRegular` | 14 Regular |
+| Caption, comparison line ("vs last week") | `small` | 12 Medium |
+| Badge, chart axis, micro label | `tinySemiBold` / `tiny` | 10 |
+
+Rules:
+1. 4 to 6 distinct sizes per screen (designer median 5).
+2. Workhorse weights are Medium and SemiBold. No Light, no Bold headings.
+3. Never change a style's size at the call site.
+
+## 4. Spacing and shape
+
+| Measure | Value | Swift | Web |
+|---|---|---|---|
+| Screen side margin | 12 | `spacing.sm` | `--space-sm` |
+| Gap between cards and sections | 12 | `spacing.sm` | `--space-sm` |
+| Card padding | 32 (compact card 24) | `spacing.xl` (`spacing.lg`) | `--space-xl` (`--space-lg`) |
+| Gap between blocks inside a card | 24 (airy 32, tight 16) | `spacing.lg` | `--space-lg` |
+| Title to its caption | 4 | `spacing.xxs` | `--space-xxs` |
+| Card radius | 32 | `radius.xl` | `--radius-xl` |
+| Inner tile radius | 24 | `radius.lg` | `--radius-lg` |
+| Button and badge radius | pill | DS default | DS default |
+
+Rules:
+1. Cards are full width, or half width in a two-column row with a 12 gap. On regular width (iPad, desktop) the same tokens apply inside a readable column; cards pair into two columns, they do not grow their padding.
+2. Padding is uniform on all four sides unless the component says otherwise.
+3. Every value is a token; an off-scale value is a question, not a rounding.
+
+## 5. Buttons
+
+| Size | Height | Padding H / V | Label | Where |
+|---|---|---|---|---|
+| Big | 56 | 24 / 16 | 16 SemiBold | the screen's primary action, bottom CTA zone, card main action on hero cards |
+| Medium | 40 | 16 / 8 | 16 SemiBold | app bar actions, icon buttons (40 x 40), body actions |
+| Small | 32 | 12 / 4 | 14 SemiBold | secondary actions inside cards, chips, segmented pickers |
+
+| Style | When |
+|---|---|
+| `filledA` (Secondary 100) | the one brand primary action of the screen |
+| `filledC` (Primary 120) | primary action on a brand-tinted area, selected segment |
+| `filledB` (Primary 100) | primary action on a neutral card when `filledA` is already used |
+| `neutral` | default for everything else (51% of buttons), icon buttons |
+| `text`, `outlined` | tertiary actions |
+
+Rules:
+1. One `filledA` primary action per screen, Big, at the bottom of the screen or of the main card.
+2. Buttons hug their label (89%). Full width only for the Big bottom CTA on compact width.
+3. Never set a custom height, padding or font on a button. If it feels small, the size variant is wrong: the screen's main action is Big.
+4. Icon buttons are Medium Neutral 40 x 40.
+
+## 6. Data visuals
+
+| Element | On a neutral card | On a `surfacePrimary100` card |
+|---|---|---|
+| Series | `dataSeries` (Secondary 100) | `surfaceSecondary100` |
+| Track | `surfaceNeutral05` / `dataTrack` | `surfaceNeutral9` |
+| Labels | `textNeutral8` | `textNeutral05` at `textOpacity75`, or `textNeutral3` |
+| Second series | `surfacePrimary100` | `textNeutral05` |
+
+Stat card anatomy: title `h4` + one semantic tag badge (delta) in a row, caption `small` 4 below ("vs last week"), then the chart; padding 32, gap 24. A gauge always shows its full empty track so 0% still reads as a gauge. Negative values only use semantic red.
+
+## 7. Icons, tags, lists
+
+- Icons 24 by default, 20 in dense rows. Icon colour = the surface's text colour.
+- Tags and counters use semantic colours (`infoFocus`, success, warning, error) or neutral; brand-coloured tags are rare.
+- Lists use the List component inside a `surfaceNeutral2` container, padding 12, radius 32; title `bodySemiBold`, supporting `captionRegular` in `textNeutral8`.
+
+## 8. Before shipping a screen
+
+| Check | Pass when |
+|---|---|
+| Page background | `surfaceNeutral05` |
+| Accent cards | 0 or 1 |
+| Every text colour | read from the section 2 table for its surface |
+| Dim text | surface text colour + opacity, no `textNeutral6` |
+| Sizes per screen | 4 to 6, all from section 3 roles |
+| Card padding / gap | 32 / 24 (compact 24) |
+| Primary action | one `filledA`, Big |
+| Values | all tokens, no literals |

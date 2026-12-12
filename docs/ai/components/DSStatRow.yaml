@@ -30,7 +30,7 @@ divider_color:
   default: theme.colors.textNeutral9
   override: >
     When DSStatRow is on a dark/colored background (e.g., primary card),
-    pass dividerColor: theme.colors.textNeutral0_5.opacity(0.3) to make dividers visible.
+    pass dividerColor: theme.colors.textNeutral05.opacity(0.3) to make dividers visible.
 
 # ─── COMMON USAGE PATTERNS ───────────────────────────────────────────────────────
 patterns:
@@ -55,10 +55,10 @@ patterns:
     }
 
   on_dark_background: |
-    DSStatRow(items: stats, dividerColor: theme.colors.textNeutral0_5.opacity(0.3)) { item in
+    DSStatRow(items: stats, dividerColor: theme.colors.textNeutral05.opacity(0.3)) { item in
         Text(item.value)
             .font(theme.typography.largeSemiBold.font)
-            .foregroundStyle(theme.colors.textNeutral0_5)
+            .foregroundStyle(theme.colors.textNeutral05)
     }
 
 # ─── HARD RULES ──────────────────────────────────────────────────────────────────

@@ -36,7 +36,7 @@ parameters:
     default: theme.colors.textNeutral9
     common_overrides:
       textNeutral8: Secondary text
-      textNeutral0_5: Text on dark backgrounds
+      textNeutral05: Text on dark backgrounds
       textPrimary100: Brand primary colored text
       textSecondary100: Accent colored text
 

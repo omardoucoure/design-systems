@@ -47,7 +47,7 @@ parameters:
     type: Color (required)
     common_values:
       theme.colors.textNeutral9: For light backgrounds
-      theme.colors.textNeutral0_5: For dark/primary backgrounds
+      theme.colors.textNeutral05: For dark/primary backgrounds
 
 # ─── INTERNAL LAYOUT ─────────────────────────────────────────────────────────────
 internal_layout:
@@ -68,10 +68,10 @@ combinations:
     foreground: theme.colors.textNeutral9
   primary:
     background: theme.colors.surfacePrimary100
-    foreground: theme.colors.textNeutral0_5
+    foreground: theme.colors.textNeutral05
   dark_primary:
     background: theme.colors.surfacePrimary120
-    foreground: theme.colors.textNeutral0_5
+    foreground: theme.colors.textNeutral05
 
 # ─── HARD RULES ──────────────────────────────────────────────────────────────────
 rules:

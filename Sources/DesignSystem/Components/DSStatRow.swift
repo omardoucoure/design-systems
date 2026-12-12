@@ -13,6 +13,16 @@ public struct DSStatItem: Identifiable {
     }
 }
 
+public enum DSStatRowColors {
+    public static func label(foreground: Color?, colors: ColorTokens) -> Color {
+        (foreground ?? colors.textNeutral9).opacity(colors.textOpacity50)
+    }
+
+    public static func divider(override: Color?, foreground: Color?, colors: ColorTokens) -> Color {
+        override ?? foreground ?? colors.textNeutral9
+    }
+}
+
 // MARK: - DSStatRow
 
 /// A row of equal-width stat columns with vertical dividers between them.
@@ -31,6 +41,7 @@ public struct DSStatRow<ValueContent: View>: View {
     private let _items: [DSStatItem]
     private let _valueContent: (DSStatItem) -> ValueContent
     private var _dividerColor: Color?
+    private var _foreground: Color?
 
     // MARK: - Minimal init
 
@@ -57,6 +68,12 @@ public struct DSStatRow<ValueContent: View>: View {
 
     // MARK: - Modifiers
 
+    public func statForeground(_ color: Color) -> DSStatRow {
+        var copy = self
+        copy._foreground = color
+        return copy
+    }
+
     /// Sets the color of the vertical dividers between stat columns.
     public func statDividerColor(_ color: Color) -> DSStatRow {
         var copy = self
@@ -75,14 +92,14 @@ public struct DSStatRow<ValueContent: View>: View {
                     Text(item.label)
                         .font(theme.typography.tiny.font)
                         .tracking(theme.typography.tiny.tracking)
-                        .foregroundStyle(theme.colors.textNeutral9.opacity(theme.colors.textOpacity50))
+                        .foregroundStyle(DSStatRowColors.label(foreground: _foreground, colors: theme.colors))
                 }
                 .padding(theme.spacing.md)
                 .frame(maxWidth: .infinity)
 
                 if index < _items.count - 1 {
                     Rectangle()
-                        .fill(_dividerColor ?? theme.colors.textNeutral9)
+                        .fill(DSStatRowColors.divider(override: _dividerColor, foreground: _foreground, colors: theme.colors))
                         .frame(width: theme.borders.widthSm)
                 }
             }

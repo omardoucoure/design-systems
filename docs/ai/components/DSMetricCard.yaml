@@ -44,7 +44,7 @@ parameters:
     note: Applied to title, icon, value, and unit
     common_values:
       theme.colors.textNeutral9: For light backgrounds
-      theme.colors.textNeutral0_5: For dark/primary backgrounds
+      theme.colors.textNeutral05: For dark/primary backgrounds
 
   value:
     type: String?
@@ -87,7 +87,7 @@ background_foreground_combinations:
 
   primary_colored:
     background: theme.colors.surfacePrimary100
-    foreground: theme.colors.textNeutral0_5
+    foreground: theme.colors.textNeutral05
     use_when: Featured/hero metric card
 
   accent_colored:

@@ -1,5 +1,9 @@
 # Design System — Project Instructions
 
+## Composition rules (MANDATORY)
+
+`DESIGN.md` holds how components combine on a screen: background per use, text colour per surface, dim text, spacing, button size per context. Every app and page built on HaHo follows it. A component placed on any surface must take that surface's foreground from `DESIGN.md` section 2; a component that hardcodes a neutral text colour is a defect fixed here.
+
 ## ZERO-HALLUCINATION POLICY (CRITICAL — READ FIRST)
 
 **NEVER guess, assume, or hallucinate ANY design value.** Every single property must be read directly from the Figma design context output. If you cannot find a value in the Figma data, ASK — do not invent it.

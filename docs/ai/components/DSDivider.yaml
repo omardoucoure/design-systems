@@ -57,7 +57,7 @@ color_override:
   use_when: >
     Figma shows a divider on a colored (non-neutral) background where the default
     neutral color would be invisible. Example: divider on a primary-colored card
-    → use a lighter opacity of textNeutral0_5.
+    → use a lighter opacity of textNeutral05.
 
 # ─── HARD RULES ──────────────────────────────────────────────────────────────────
 rules:

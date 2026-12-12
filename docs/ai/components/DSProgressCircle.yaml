@@ -86,11 +86,11 @@ figma_instance_rules:
   dark_background_override: >
     When DSProgressCircle is placed inside a dark card (surfacePrimary100/120),
     the label text defaults to dark (textNeutral9) which becomes INVISIBLE.
-    Override the label text fill to textNeutral0_5 (rgb 250,250,249) for contrast.
-    Also override the track ring stroke to textNeutral0_5 at 20% opacity so it's
+    Override the label text fill to textNeutral05 (rgb 250,250,249) for contrast.
+    Also override the track ring stroke to textNeutral05 at 20% opacity so it's
     visible on the dark background. The progress arc color (coral) is fine as-is.
-    In Swift: chain .labelColor(theme.colors.textNeutral0_5) and
-    .trackColor(theme.colors.textNeutral0_5.opacity(0.2)).
+    In Swift: chain .labelColor(theme.colors.textNeutral05) and
+    .trackColor(theme.colors.textNeutral05.opacity(0.2)).
 
 # ─── FIGMA RULES (machine-readable, used by builders + checker) ─────────────────
 figma_rules:
@@ -101,12 +101,12 @@ figma_rules:
     action:
       type: set_fill
       target: "child:Label"
-      value: "textNeutral0_5"
+      value: "textNeutral05"
     check:
       assertion: fill_contrasts
       target: "child:Label.fills"
       expected: "parent.fills"
-      fail_message: "Label text is dark on a dark parent — override labelColor to textNeutral0_5"
+      fail_message: "Label text is dark on a dark parent — override labelColor to textNeutral05"
     severity: critical
     auto_fixable: true
 
@@ -117,12 +117,12 @@ figma_rules:
     action:
       type: set_fill
       target: "child:Track"
-      value: "textNeutral0_5_opacity_0.2"
+      value: "textNeutral05_opacity_0.2"
     check:
       assertion: fill_contrasts
       target: "child:Track.strokes"
       expected: "parent.fills"
-      fail_message: "Track ring is invisible on dark parent — override trackColor to textNeutral0_5 at 20% opacity"
+      fail_message: "Track ring is invisible on dark parent — override trackColor to textNeutral05 at 20% opacity"
     severity: critical
     auto_fixable: true
 

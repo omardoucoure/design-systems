@@ -43,7 +43,7 @@ visual_states:
   checked:
     background: surfacePrimary100
     border: surfacePrimary100
-    icon: checkmark (SF Symbol, 12px bold, textNeutral0_5)
+    icon: checkmark (SF Symbol, 12px bold, textNeutral05)
     animation: .easeInOut(duration: 0.15)
 
 # ─── LAYOUT ──────────────────────────────────────────────────────────────────────

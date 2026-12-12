@@ -86,7 +86,7 @@ figma_instance_rules:
 
   text_contrast_per_card: >
     Each card has a different background color. Text color must match:
-    - Dark cards (Card-1, Card-2): textNeutral0_5 (white/light)
+    - Dark cards (Card-1, Card-2): textNeutral05 (white/light)
     - Coral card (Card-3): textNeutral9 (dark) — NEVER white on coral
     - Light cards (Card-4, Card-5): textNeutral9 (dark)
     Each card's text contrast is independent — check against THAT card's bg, not the card above.
@@ -112,12 +112,12 @@ figma_rules:
     action:
       type: set_fill
       target: "child_type:TEXT"
-      value: "textNeutral0_5"
+      value: "textNeutral05"
     check:
       assertion: fill_contrasts
       target: "child_type:TEXT.fills"
       expected: "parent.fills"
-      fail_message: "Text on dark cards (Card-1, Card-2) must be light — use textNeutral0_5"
+      fail_message: "Text on dark cards (Card-1, Card-2) must be light — use textNeutral05"
     severity: critical
     auto_fixable: true
 
@@ -195,7 +195,7 @@ rules:
   - ALWAYS use the Overlapping Cards component — NEVER manually create negative-gap frames
   - Detach the instance before adding content to card frames
   - Every card MUST keep its solid background fill — never clear fills
-  - Text on dark cards = light (textNeutral0_5), text on coral = dark (textNeutral9), text on light = dark (textNeutral9)
+  - Text on dark cards = light (textNeutral05), text on coral = dark (textNeutral9), text on light = dark (textNeutral9)
   - Content pushed to bottom of each card (primaryAxisAlignItems=MAX)
   - First card is taller (220px) — subsequent cards are 116px
   - Color cascade: darkest on top → lightest at bottom

@@ -26,7 +26,7 @@ severity_background_mapping:
   info: theme.colors.infoFocus (blue, dark text)
   neutral: theme.colors.surfacePrimary120 (dark primary — LIGHT text, white icons)
   note: >
-    For .neutral severity, text and icons use textNeutral0_5 (light).
+    For .neutral severity, text and icons use textNeutral05 (light).
     For all other severities, text uses textNeutral9 (dark).
 
 # ─── LAYOUT ──────────────────────────────────────────────────────────────────────
@@ -60,7 +60,7 @@ text:
   title_font: theme.typography.h5 (20px medium)
   message_font: theme.typography.caption (14px medium)
   colors:
-    neutral_severity: textNeutral0_5 (light)
+    neutral_severity: textNeutral05 (light)
     other_severity: textNeutral9 (dark)
 
 # ─── ACTIONS SLOT ────────────────────────────────────────────────────────────────

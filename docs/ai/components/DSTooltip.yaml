@@ -4,7 +4,7 @@ swift_path: ios/Sources/DesignSystem/Components/DSTooltip.swift
 
 description: >
   Tooltip with arrow pointer. Two styles: simple (text only) and rich (icon + title + message).
-  Background: surfaceNeutral9 (dark). Text: textNeutral0_5 (light). Arrow points toward the trigger.
+  Background: surfaceNeutral9 (dark). Text: textNeutral05 (light). Arrow points toward the trigger.
 
 # ─── WHEN TO USE ────────────────────────────────────────────────────────────────
 use_when:
@@ -25,7 +25,7 @@ styles:
 # ─── VISUAL ──────────────────────────────────────────────────────────────────────
 visual:
   background: theme.colors.surfaceNeutral9 (dark)
-  text_color: theme.colors.textNeutral0_5 (light)
+  text_color: theme.colors.textNeutral05 (light)
   arrow: triangular pointer toward trigger element
   radius: theme.radius.md
 

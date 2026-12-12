@@ -17,7 +17,7 @@ never_use_when:
 visual:
   background: .black
   controls: play/pause (center), progress bar (bottom), close button (top-right)
-  controls_color: textNeutral0_5 (white/cream)
+  controls_color: textNeutral05 (white/cream)
   progress: thin capsule scrubber, primary or secondary color
 
 presentation_pattern: |

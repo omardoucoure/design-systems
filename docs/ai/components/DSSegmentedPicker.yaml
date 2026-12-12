@@ -26,7 +26,7 @@ styles:
     container_radius: theme.radius.xl (32px)
     container_padding: theme.spacing.xs (8px)
     selected_background: theme.colors.surfacePrimary120 (dark primary capsule)
-    selected_text_color: theme.colors.textNeutral0_5 (light)
+    selected_text_color: theme.colors.textNeutral05 (light)
     unselected_text_color: theme.colors.textNeutral9 (dark)
     segment_height: 32px
     font: theme.typography.label (14px semibold)
@@ -42,7 +42,7 @@ styles:
     container_radius: theme.radius.xl
     container_padding: theme.spacing.xs (8px)
     selected_background: theme.colors.surfacePrimary120
-    selected_text_color: theme.colors.textNeutral0_5
+    selected_text_color: theme.colors.textNeutral05
     unselected_text_color: theme.colors.textNeutral9
     segment_height: 32px
     segment_padding_h: theme.spacing.sm (12px)

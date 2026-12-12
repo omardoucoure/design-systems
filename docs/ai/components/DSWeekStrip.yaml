@@ -22,7 +22,7 @@ visual:
     date_number: theme.typography.label or bodySemiBold
   selected:
     background: surfacePrimary100 circle
-    text_color: textNeutral0_5
+    text_color: textNeutral05
   today: optional subtle indicator
 
 rules:

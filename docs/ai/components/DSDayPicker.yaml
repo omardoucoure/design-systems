@@ -20,7 +20,7 @@ visual:
   fade_effect: gradient fade at left/right edges (masked)
   selected_day:
     background: surfacePrimary100 filled circle
-    text_color: textNeutral0_5
+    text_color: textNeutral05
   unselected_day:
     text_color: textNeutral9
 

@@ -72,7 +72,7 @@ selection_highlight:
 fab:
   description: Center action button placed between left and right tab groups
   default_background: theme.colors.surfacePrimary120
-  default_foreground: theme.colors.textNeutral0_5
+  default_foreground: theme.colors.textNeutral05
   custom_background: fabColor parameter for brand-specific FAB colors
   badge: fabBadgeCount — shows numberSemantic badge at top-right
   use_when:
