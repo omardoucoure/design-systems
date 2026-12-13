@@ -150,6 +150,10 @@ Stat card anatomy: title `h4` + one semantic tag badge (delta) in a row, caption
 - Lists use the List component inside a `surfaceNeutral2` container, padding 12, radius 32; title `bodySemiBold`, supporting `captionRegular` in `textNeutral8`.
 
 
+### Progress across stages
+
+- Progress across a few ordered stages (chapters then an exam) is a headline percentage with its caption on one line, then one `DSProgressBar` per stage (height `spacing.xs`, fill the surface text, track the text at `textOpacity50`) lined up over the stat column of that stage. Never a dotted semicircular gauge for it: at low progress the gauge reads as empty dots.
+
 ### Text fields
 
 - A field is sized to the answer it expects: one word or a short phrase (a fill-in-the-blank, a name) is a one-line `DSTextField`; an explanation is a `DSTextArea`. Never a tall text area for one word.
