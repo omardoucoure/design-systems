@@ -193,7 +193,7 @@ Lesson and article prose (paragraphs a person reads, not short card text) uses `
 
 ### Loop diagrams in an app
 
-- A concept that cycles (a lifecycle, a feedback loop, three parties around a gap) is a `DSLoopDiagram`, not an atlas: 3 nodes on a triangle, 4 on a diamond, straight wires with an arrow per edge or an edge label (caption on the page colour) in its place. Nodes are `card` surface boxes with the card padding `spacing.xl` and centred text (title `bodySemiBold`, detail `captionRegular`, radius `lg`); an edge label draws above the travelling dot; a dot in `accentOnSurface` rests on each node then travels to the next while that node fills with `accentOnSurface`. Static under Reduce Motion. It sits straight on the screen, like an atlas.
+- A concept that cycles (a lifecycle, a feedback loop, three parties around a gap) is a `DSLoopDiagram`, not an atlas: 3 nodes on a triangle, 4 on a diamond, straight wires with an arrow per edge or an edge label (`body` 16 on the page colour) in its place. Nodes are `card` surface boxes with the card padding `spacing.xl` and centred text (title `largeSemiBold` 18, detail `bodyRegular` 16, radius `lg`); an edge label draws above the travelling dot; a dot in `accentOnSurface` rests on each node then travels to the next while that node fills with `accentOnSurface`. Static under Reduce Motion. It sits straight on the screen, like an atlas.
 
 ### Atlas diagrams in an app
 

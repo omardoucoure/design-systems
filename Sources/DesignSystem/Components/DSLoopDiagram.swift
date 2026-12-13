@@ -99,7 +99,7 @@ public struct DSLoopDiagram: View {
             ForEach(Array(edges.prefix(centers.count).enumerated()), id: \.offset) { index, label in
                 if let label {
                     Text(label)
-                        .typographyStyle(theme.typography.caption)
+                        .typographyStyle(theme.typography.body)
                         .foregroundStyle(page.text)
                         .padding(.horizontal, theme.spacing.xs)
                         .padding(.vertical, theme.spacing.xxs)
@@ -119,11 +119,11 @@ public struct DSLoopDiagram: View {
         let card = theme.colors.surface(.card)
         return VStack(spacing: theme.spacing.xxs) {
             Text(node.title)
-                .typographyStyle(theme.typography.bodySemiBold)
+                .typographyStyle(theme.typography.largeSemiBold)
                 .foregroundStyle(active ? theme.colors.onAccentText : card.text)
             if let detail = node.detail {
                 Text(detail)
-                    .typographyStyle(theme.typography.captionRegular)
+                    .typographyStyle(theme.typography.bodyRegular)
                     .foregroundStyle(active ? theme.colors.onAccentText : card.supporting)
             }
         }
