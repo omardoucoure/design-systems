@@ -176,6 +176,7 @@ A close or cancel glyph is always `DSIcon.xmark`. `DSIcon.x` is the X brand logo
 - A text field inside a labelled card takes no title of its own: the card label already names it.
 - Choice keys (confidence 1 to 5 and similar) on a card use the `inset` surface so they read as controls; their label is `caption` 14, never `tiny` (10) or 12.
 - A row of keys that does not fit moves under its label instead of overflowing the card.
+- A graded answer shows `DSResultMark` at the top of the result: a green (`success`) check when correct, a red (`error`) cross otherwise (partial counts as wrong), popping in with a spring and a matching haptic; static when Reduce Motion is on.
 
 ### Widgets and Live Activities
 
