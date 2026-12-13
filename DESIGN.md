@@ -168,6 +168,8 @@ A close or cancel glyph is always `DSIcon.xmark`. `DSIcon.x` is the X brand logo
 
 - Content scrolls under the system tab bar and home indicator through the native safe area; the screen adds only the `spacing.sm` container gap. A design mock's baked-in tab bar or home indicator height is never copied as padding.
 
+- A pager's buttons (Back, Next, a final action such as Take the quiz) share one row: the outlined one on the left, the filled one on the right; the final action takes Next's place, never a row of its own.
+
 ### Width on iPad
 
 - Text screens (quiz, lesson, forms) are one column capped at a reading width of 720 pt, centred, so a line stays near 45 to 75 characters (Apple readable content guide).
