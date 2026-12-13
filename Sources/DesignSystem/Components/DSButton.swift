@@ -332,6 +332,7 @@ public struct DSButton: View {
             .background(backgroundColor)
             .clipShape(Capsule())
             .overlay(borderOverlay)
+            .contentShape(Capsule())
             .opacity(isEnabled ? 1.0 : 0.5)
         }
         .buttonStyle(DSButtonPressStyle())

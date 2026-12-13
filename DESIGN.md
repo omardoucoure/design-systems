@@ -126,6 +126,8 @@ Rules:
 | `neutral` | default for everything else (51% of buttons), icon buttons |
 | `text`, `outlined` | tertiary actions |
 
+The whole capsule of a button is its tap target, label or not, on every style (`DSButton` sets `contentShape(Capsule())`, so a clear background still takes the click).
+
 Rules:
 1. One `filledA` primary action per screen, Big, at the bottom of the screen or of the main card.
 2. Buttons hug their label (89%). Full width only for the Big bottom CTA on compact width.
