@@ -59,6 +59,11 @@ final class DSAtlasWebViewSpecTests: XCTestCase {
         XCTAssertEqual(DSAtlasWebView.Metrics.radius(theme: theme), theme.radius.xl)
     }
 
+    func testCardsSideBySideKeepTheGapBetweenPanels() throws {
+        let html = try String(contentsOf: DSAtlasWebView.Engine.page, encoding: .utf8)
+        XCTAssertTrue(html.contains(#".at-panel[data-dir="row"] .at-cards { column-gap: var(--at-row-space); }"#))
+    }
+
     func testTheNativeBoardIsGone() {
         let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
         let path = root.appendingPathComponent("Sources/DesignSystem/Components/DSAtlasBoard.swift").path

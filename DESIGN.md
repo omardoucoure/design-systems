@@ -181,6 +181,7 @@ A close or cancel glyph is always `DSIcon.xmark`. `DSIcon.x` is the X brand logo
 ### Atlas diagrams in an app
 
 - An embedded atlas sits on the `surface-inset` token with the card radius (`radius.xl`), never the white overlay.
+- Cards side by side in a panel keep the same gap as between panels (`--at-row-space`, `space-xl`), wider than the panel padding.
 - A wire joins only cards that are related: cards of different panels are independent, so the walk plays one panel after another with no wire between panels.
 
 ### Widgets and Live Activities
