@@ -16,12 +16,17 @@ final class DSLoopDiagramSpecTests: XCTestCase {
         XCTAssertEqual(points.map { $0.y.rounded() }, [-1, 0, 1, 0])
     }
 
-    func testTheDotRestsOnANodeThenTravelsToTheNext() {
-        XCTAssertEqual(DSLoopDiagram.phase(0, count: 3), .init(from: 0, to: 1, travel: 0))
-        XCTAssertEqual(DSLoopDiagram.phase(0.1, count: 3).travel, 0)
-        XCTAssertEqual(DSLoopDiagram.phase(0.99, count: 3).from, 2)
-        XCTAssertEqual(DSLoopDiagram.phase(0.99, count: 3).to, 0)
-        XCTAssertGreaterThan(DSLoopDiagram.phase(0.99, count: 3).travel, 0.9)
+    func testEachNodeFillsLikeAnAtlasCardThenTheBubbleTravelsAtTheAtlasSpeed() {
+        let hops = [1.0, 2.2, 1.0]
+        XCTAssertEqual(DSLoopDiagram.frame(at: 0.9, hops: hops), .init(run: 0, fill: 0.5, done: 0))
+        let moving = DSLoopDiagram.frame(at: 2.3, hops: hops)
+        XCTAssertEqual(moving.hop, 0)
+        XCTAssertEqual(moving.done, 1)
+        XCTAssertEqual(moving.travel, 0.5, accuracy: 0.001)
+        XCTAssertEqual(DSLoopDiagram.frame(at: 10.1, hops: hops), .init(done: 3))
+        XCTAssertEqual(DSLoopDiagram.frame(at: DSLoopDiagram.lap(hops) + 0.9, hops: hops).run, 0)
+        XCTAssertEqual(DSLoopDiagram.Atlas.hopSeconds(100), 1)
+        XCTAssertEqual(DSLoopDiagram.Atlas.hopSeconds(500), 2.2)
     }
 
     func testTwoNodesNeverOverlapOnANarrowScreen() {

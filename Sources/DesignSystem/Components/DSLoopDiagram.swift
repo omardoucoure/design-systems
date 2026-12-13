@@ -11,10 +11,26 @@ public struct DSLoopDiagram: View {
         }
     }
 
-    struct Phase: Equatable {
-        let from: Int
-        let to: Int
-        let travel: Double
+    struct Frame: Equatable {
+        var run: Int?
+        var fill: Double = 0
+        var done = 0
+        var hop: Int?
+        var travel: Double = 0
+    }
+
+    enum Atlas {
+        static let dwell = 1.8
+        static let hold = 2.4
+        static let speed = 100.0
+        static let maxHop = 2.2
+        static let headRadius = 4.6
+        static let trailRadii: [CGFloat] = [3.4, 2.8, 2.2]
+        static let trailOpacities: [Double] = [0.45, 0.25, 0.12]
+        static let trailStep: CGFloat = 7
+        static let glow: CGFloat = 2.4
+
+        static func hopSeconds(_ length: Double) -> Double { min(length / speed, maxHop) }
     }
 
     @Environment(\.theme) private var theme
@@ -28,9 +44,6 @@ public struct DSLoopDiagram: View {
         self.edges = edges
     }
 
-    static let stepSeconds = 1.8
-    static let dwell = 0.4
-
     static func unitPoint(_ index: Int, of count: Int) -> CGPoint {
         let angle = -Double.pi / 2 + 2 * Double.pi * Double(index) / Double(count)
         return CGPoint(x: squash(cos(angle)), y: sin(angle))
@@ -41,11 +54,19 @@ public struct DSLoopDiagram: View {
         return (value < 0 ? -1 : 1) * min(1, abs(value) * 2)
     }
 
-    static func phase(_ progress: Double, count: Int) -> Phase {
-        let scaled = progress * Double(count)
-        let step = Int(scaled)
-        let travel = max(0, (scaled - Double(step) - dwell) / (1 - dwell))
-        return Phase(from: step % count, to: (step + 1) % count, travel: travel)
+    static func lap(_ hops: [Double]) -> Double {
+        hops.reduce(0) { $0 + Atlas.dwell + $1 } + Atlas.hold
+    }
+
+    static func frame(at time: Double, hops: [Double]) -> Frame {
+        var left = time.truncatingRemainder(dividingBy: lap(hops))
+        for (index, hop) in hops.enumerated() {
+            if left < Atlas.dwell { return Frame(run: index, fill: left / Atlas.dwell, done: index) }
+            left -= Atlas.dwell
+            if left < hop { return Frame(done: index + 1, hop: index, travel: left / hop) }
+            left -= hop
+        }
+        return Frame(done: hops.count)
     }
 
     static func height(theme: ThemeConfiguration) -> CGFloat { theme.spacing.xxxxl * 8 }
@@ -63,13 +84,13 @@ public struct DSLoopDiagram: View {
             let centers = centers(in: geo.size)
             let width = Self.nodeWidth(for: geo.size.width, theme: theme)
             if Self.animates(reduceMotion: reduceMotion), nodes.count > 1 {
+                let hops = centers.indices.map { Atlas.hopSeconds(length(centers, $0)) }
                 TimelineView(.animation) { context in
-                    let lap = Self.stepSeconds * Double(nodes.count)
-                    let progress = context.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: lap) / lap
-                    diagram(centers, nodeWidth: width, phase: Self.phase(progress, count: nodes.count))
+                    diagram(centers, nodeWidth: width,
+                            frame: Self.frame(at: context.date.timeIntervalSinceReferenceDate, hops: hops))
                 }
             } else {
-                diagram(centers, nodeWidth: width, phase: nil)
+                diagram(centers, nodeWidth: width, frame: nil)
             }
         }
         .frame(height: Self.height(theme: theme))
@@ -85,17 +106,11 @@ public struct DSLoopDiagram: View {
         }
     }
 
-    private func diagram(_ centers: [CGPoint], nodeWidth: CGFloat, phase: Phase?) -> some View {
+    private func diagram(_ centers: [CGPoint], nodeWidth: CGFloat, frame: Frame?) -> some View {
         let page = theme.colors.surface(.page)
         return ZStack(alignment: .topLeading) {
             wire(centers).stroke(page.dim, lineWidth: theme.borders.widthMd)
             arrows(centers).fill(page.dim)
-            if let phase {
-                Circle()
-                    .fill(theme.colors.accentOnSurface)
-                    .frame(width: theme.spacing.sm, height: theme.spacing.sm)
-                    .position(point(centers, phase))
-            }
             ForEach(Array(edges.prefix(centers.count).enumerated()), id: \.offset) { index, label in
                 if let label {
                     Text(label)
@@ -108,33 +123,90 @@ public struct DSLoopDiagram: View {
                 }
             }
             ForEach(nodes.indices, id: \.self) { index in
-                node(nodes[index], active: phase?.from == index)
+                node(nodes[index], fill: fill(of: index, in: frame))
                     .frame(width: nodeWidth)
                     .position(centers[index])
+            }
+            if let frame, let hop = frame.hop {
+                bubble(centers, hop: hop, travel: frame.travel)
             }
         }
     }
 
-    private func node(_ node: Node, active: Bool) -> some View {
+    private func fill(of index: Int, in frame: Frame?) -> Double {
+        guard let frame else { return 0 }
+        if index < frame.done { return 1 }
+        return frame.run == index ? frame.fill : 0
+    }
+
+    private func node(_ node: Node, fill: Double) -> some View {
         let card = theme.colors.surface(.card)
         let shape = RoundedRectangle(cornerRadius: theme.radius.xl, style: .continuous)
-        return VStack(spacing: theme.spacing.xxs) {
+        return ZStack {
+            nodeText(node, title: card.text, detail: card.supporting)
+            nodeText(node, title: theme.colors.onAccentText, detail: theme.colors.onAccentText)
+                .mask(alignment: .leading) { leading(fill) }
+        }
+        .padding(Self.nodePadding(theme: theme))
+        .background {
+            ZStack {
+                shape.fill(card.background)
+                theme.colors.accentOnSurface.mask(alignment: .leading) { leading(fill) }
+            }
+            .clipShape(shape)
+        }
+    }
+
+    private func leading(_ fraction: Double) -> some View {
+        GeometryReader { geo in
+            Rectangle().frame(width: geo.size.width * fraction)
+        }
+    }
+
+    private func nodeText(_ node: Node, title: Color, detail: Color) -> some View {
+        VStack(spacing: theme.spacing.xxs) {
             Text(node.title)
                 .typographyStyle(theme.typography.largeSemiBold)
-                .foregroundStyle(card.text)
-            if let detail = node.detail {
-                Text(detail)
+                .foregroundStyle(title)
+            if let text = node.detail {
+                Text(text)
                     .typographyStyle(theme.typography.largeRegular)
-                    .foregroundStyle(card.supporting)
+                    .foregroundStyle(detail)
             }
         }
         .fixedSize(horizontal: false, vertical: true)
         .multilineTextAlignment(.center)
         .frame(maxWidth: .infinity)
-        .padding(Self.nodePadding(theme: theme))
-        .background(card.background, in: shape)
-        .overlay(shape.strokeBorder(theme.colors.accentOnSurface, lineWidth: theme.borders.widthMd).opacity(active ? 1 : 0))
-        .animation(.easeOut(duration: Self.stepSeconds * Self.dwell / 2), value: active)
+    }
+
+    private func bubble(_ centers: [CGPoint], hop: Int, travel: Double) -> some View {
+        let color = theme.colors.accentOnSurface
+        let distance = length(centers, hop) * travel
+        return ZStack(alignment: .topLeading) {
+            ForEach(Atlas.trailRadii.indices, id: \.self) { index in
+                Circle()
+                    .fill(color.opacity(Atlas.trailOpacities[index]))
+                    .frame(width: Atlas.trailRadii[index] * 2, height: Atlas.trailRadii[index] * 2)
+                    .position(along(centers, hop, distance - Atlas.trailStep * CGFloat(index + 1)))
+            }
+            Circle()
+                .fill(color)
+                .frame(width: Atlas.headRadius * 2, height: Atlas.headRadius * 2)
+                .shadow(color: color, radius: Atlas.glow)
+                .position(along(centers, hop, distance))
+        }
+    }
+
+    private func length(_ centers: [CGPoint], _ index: Int) -> Double {
+        let from = centers[index], to = centers[(index + 1) % centers.count]
+        return hypot(to.x - from.x, to.y - from.y)
+    }
+
+    private func along(_ centers: [CGPoint], _ index: Int, _ distance: Double) -> CGPoint {
+        let from = centers[index], to = centers[(index + 1) % centers.count]
+        let total = max(length(centers, index), 1)
+        let fraction = min(max(distance / total, 0), 1)
+        return CGPoint(x: from.x + (to.x - from.x) * fraction, y: from.y + (to.y - from.y) * fraction)
     }
 
     private func wire(_ centers: [CGPoint]) -> Path {
@@ -171,10 +243,5 @@ public struct DSLoopDiagram: View {
     private func midpoint(_ centers: [CGPoint], _ index: Int) -> CGPoint {
         let from = centers[index], to = centers[(index + 1) % centers.count]
         return CGPoint(x: (from.x + to.x) / 2, y: (from.y + to.y) / 2)
-    }
-
-    private func point(_ centers: [CGPoint], _ phase: Phase) -> CGPoint {
-        let from = centers[phase.from], to = centers[phase.to]
-        return CGPoint(x: from.x + (to.x - from.x) * phase.travel, y: from.y + (to.y - from.y) * phase.travel)
     }
 }
