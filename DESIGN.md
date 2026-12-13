@@ -188,7 +188,7 @@ A close or cancel glyph is always `DSIcon.xmark`. `DSIcon.x` is the X brand logo
 
 ### Long reading text
 
-- The question a reader thinks about before reading (a lesson's "Think first") is the one featured card of the screen: `hero` surface, text and label from the hero surface; the read, example and takeaway cards stay on `card`.
+- The question a reader thinks about before reading (a lesson's "Think first") is the one featured card of the screen: `hero` surface, text and label from the hero surface; the worked example sits on the `accent` surface (forest `primary100` in dark), text and label from that surface, so it reads apart from the prose; the read and takeaway cards stay on `card`.
 
 - Long reading prose sits in a card with its label, like the example and the takeaway; never bare text on the screen background.
 

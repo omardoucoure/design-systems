@@ -148,7 +148,6 @@ public struct DSLoopDiagram: View {
             nodeText(node, title: theme.colors.onAccentText, detail: theme.colors.onAccentText)
                 .mask(alignment: .leading) { leading(fill) }
         }
-        .padding(Self.nodePadding(theme: theme))
         .background {
             ZStack {
                 shape.fill(card.background)
@@ -186,6 +185,7 @@ public struct DSLoopDiagram: View {
         .fixedSize(horizontal: false, vertical: true)
         .multilineTextAlignment(.center)
         .frame(maxWidth: .infinity)
+        .padding(Self.nodePadding(theme: theme))
     }
 
     private func bubble(_ centers: [CGPoint], hop: Int, travel: Double) -> some View {
