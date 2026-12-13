@@ -164,9 +164,15 @@ While recording a spoken answer, `DSVoiceRecorderBar` takes the field's place wi
 
 A close or cancel glyph is always `DSIcon.xmark`. `DSIcon.x` is the X brand logo and never means close.
 
+### Width on iPad
+
+- Text screens (quiz, lesson, forms) are one column capped at a reading width of 720 pt, centred, so a line stays near 45 to 75 characters (Apple readable content guide).
+- Dashboards use the full width with the `spacing.sm` container and put cards in two columns, so no card grows past a readable line.
+
 ### Quiz and answer screens
 
-- One column on every width, iPad included: prompt card, then answer card, then the Big `filledA` submit, spread over the screen with the `spacing.sm` app container. Never squeeze two columns into a reading-width frame.
+- One column on every width, iPad included: prompt card, then answer card, then the Big `filledA` submit. Never squeeze two columns into a reading-width frame.
+- Starting a quiz opens the first question; no intro or summary page in between.
 - A text field inside a labelled card takes no title of its own: the card label already names it.
 - Choice keys (confidence 1 to 5 and similar) on a card use the `inset` surface so they read as controls; their label is `caption` 14, never `tiny` (10) or 12.
 - A row of keys that does not fit moves under its label instead of overflowing the card.
