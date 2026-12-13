@@ -164,6 +164,10 @@ While recording a spoken answer, `DSVoiceRecorderBar` takes the field's place wi
 
 A close or cancel glyph is always `DSIcon.xmark`. `DSIcon.x` is the X brand logo and never means close.
 
+### Bottom of a screen
+
+- Content scrolls under the system tab bar and home indicator through the native safe area; the screen adds only the `spacing.sm` container gap. A design mock's baked-in tab bar or home indicator height is never copied as padding.
+
 ### Width on iPad
 
 - Text screens (quiz, lesson, forms) are one column capped at a reading width of 720 pt, centred, so a line stays near 45 to 75 characters (Apple readable content guide).
