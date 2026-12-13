@@ -178,6 +178,11 @@ A close or cancel glyph is always `DSIcon.xmark`. `DSIcon.x` is the X brand logo
 - A row of keys that does not fit moves under its label instead of overflowing the card.
 - A graded answer shows `DSResultMark` at the top of the result: a green (`success`) check when correct, a red (`error`) cross otherwise (partial counts as wrong), popping in with a spring and a matching haptic; static when Reduce Motion is on.
 
+### Atlas diagrams in an app
+
+- An embedded atlas sits on the `surface-inset` token with the card radius (`radius.xl`), never the white overlay.
+- A wire joins only cards that are related: cards of different panels are independent, so the walk plays one panel after another with no wire between panels.
+
 ### Widgets and Live Activities
 
 A home or Lock Screen widget and a Live Activity are drawn with `DSWidgetTipCard` on the `hero` surface (`surfacePrimary100`, text `textNeutral05`, supporting text at `textOpacity75`); the host paints `DSWidgetTipCard.background(theme:)` with `containerBackground` or `activityBackgroundTint`. Density follows the space: `compact` (headline `bodyBold`, no detail) for small and Lock Screen widgets, `regular` (headline `h5`, detail `body` up to 5 lines) for medium widgets and the Live Activity, `expanded` (headline `h4`, full detail, the example) for large widgets. Eyebrow `caption`, footnote and position `captionRegular`; padding `md`, `lg`, `xl` by density, gap `xs`. Never a raw colour or `Font.system` in a widget.
