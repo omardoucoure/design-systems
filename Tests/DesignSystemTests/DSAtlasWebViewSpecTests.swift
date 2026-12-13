@@ -63,10 +63,9 @@ final class DSAtlasWebViewSpecTests: XCTestCase {
         XCTAssertFalse(FileManager.default.fileExists(atPath: path))
     }
 
-    func testTheAtlasWaitsForPlayThenOffersReplay() {
-        XCTAssertFalse(DSAtlasWebView.Playback.ready.showsReplay)
-        XCTAssertTrue(DSAtlasWebView.Playback.playing.showsReplay)
-        XCTAssertTrue(DSAtlasWebView.Playback.ended.showsReplay)
+    func testTheAtlasPlaysOnItsOwnUnlessMotionIsReduced() {
+        XCTAssertTrue(DSAtlasWebView.autoplays(reduceMotion: false))
+        XCTAssertFalse(DSAtlasWebView.autoplays(reduceMotion: true))
         XCTAssertEqual(DSAtlasWebView.Engine.playScript, "window.atlas && window.atlas.play(0);")
     }
 
@@ -74,9 +73,5 @@ final class DSAtlasWebViewSpecTests: XCTestCase {
         let host = try String(contentsOf: DSAtlasWebView.Engine.directory.appendingPathComponent("host.js"), encoding: .utf8)
         XCTAssertTrue(host.contains("atlas:ended"))
         XCTAssertTrue(host.contains("atlasState"))
-    }
-
-    func testThePlayButtonSitsATokenGapUnderTheBoard() {
-        XCTAssertEqual(DSAtlasWebView.Metrics.buttonGap, SpacingTokens.shared.md)
     }
 }

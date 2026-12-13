@@ -199,6 +199,7 @@ Lesson and article prose (paragraphs a person reads, not short card text) uses `
 
 ### Atlas diagrams in an app
 
+- An embedded atlas plays by itself as soon as it is laid out and starts again when it ends, like a loop diagram; it has no Play or Replay button. Static under Reduce Motion.
 - Text in a diagram (atlas card, loop node, edge label) uses the lesson body type: titles `largeSemiBold` 18, descriptions `largeRegular` 18 and allowed to wrap, never a smaller `small` or `body` 16. Panels and cards in an embedded atlas take the card padding `spacing.xl` (32) like every app card.
 
 - An embedded atlas has no container background: it sits straight on the screen (transparent board), never on an inset or the white overlay.

@@ -4,53 +4,41 @@ import WebKit
 public struct DSAtlasWebView: View {
     @Environment(\.colorScheme) private var colorScheme
     @State private var reported: CGFloat = 0
-    @State private var playback = Playback.ready
     @State private var plays = 0
     @State private var ready = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private let json: String
-    private let playLabel: LocalizedStringKey
-    private let replayLabel: LocalizedStringKey
 
-    public init(json: String, playLabel: LocalizedStringKey, replayLabel: LocalizedStringKey) {
+    public init(json: String) {
         self.json = json
-        self.playLabel = playLabel
-        self.replayLabel = replayLabel
     }
 
     public var body: some View {
-        VStack(alignment: .leading, spacing: Metrics.buttonGap) {
-            AtlasWebHost(json: json, dark: colorScheme == .dark, plays: plays,
-                         onHeight: { reported = $0 }, onEnded: { playback = .ended },
-                         onReady: { withAnimation(reduceMotion ? nil : Metrics.reveal) { ready = true } })
-                .frame(maxWidth: .infinity)
-                .frame(height: Metrics.height(reported: reported))
-                .opacity(ready ? 1 : 0)
-            DSButton(playback.showsReplay ? replayLabel : playLabel, action: play)
-                .icon(.play)
-                .buttonStyle(.outlined)
-                .buttonSize(.small)
-        }
+        AtlasWebHost(json: json, dark: colorScheme == .dark, plays: plays,
+                     onHeight: { reported = $0 }, onEnded: playAgain,
+                     onReady: reveal)
+            .frame(maxWidth: .infinity)
+            .frame(height: Metrics.height(reported: reported))
+            .opacity(ready ? 1 : 0)
     }
+
+    private func reveal() {
+        withAnimation(reduceMotion ? nil : Metrics.reveal) { ready = true }
+        playAgain()
+    }
+
+    private func playAgain() {
+        if Self.autoplays(reduceMotion: reduceMotion) { plays += 1 }
+    }
+
+    public static func autoplays(reduceMotion: Bool) -> Bool { !reduceMotion }
 
     @MainActor public static func prewarm() {
         _ = AtlasWebCoordinator.warm
     }
 
-    private func play() {
-        plays += 1
-        playback = .playing
-    }
-
-    public enum Playback: Equatable, Sendable {
-        case ready, playing, ended
-
-        public var showsReplay: Bool { self != .ready }
-    }
-
     public enum Metrics {
-        public static let buttonGap = SpacingTokens.shared.md
         public static let reveal = Animation.easeOut(duration: 0.25)
 
         public static func height(reported: CGFloat) -> CGFloat {
