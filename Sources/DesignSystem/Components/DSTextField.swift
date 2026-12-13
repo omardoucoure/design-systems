@@ -44,6 +44,7 @@ public enum InputState: Sendable {
 /// ```
 public struct DSTextField: View {
     @Environment(\.theme) private var theme
+    @Environment(\.dsSurface) private var surface
 
     // Core (required)
     @Binding private var text: String
@@ -271,7 +272,7 @@ public struct DSTextField: View {
     private var backgroundColor: Color {
         if let _fieldBackgroundColor { return _fieldBackgroundColor }
         switch _variant {
-        case .filled: return theme.colors.surfaceNeutral05
+        case .filled: return DSTextArea.background(on: surface, theme: theme)
         case .lined: return .clear
         }
     }
