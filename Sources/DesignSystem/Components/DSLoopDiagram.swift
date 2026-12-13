@@ -117,7 +117,7 @@ public struct DSLoopDiagram: View {
 
     private func node(_ node: Node, active: Bool) -> some View {
         let card = theme.colors.surface(.card)
-        return VStack(alignment: .leading, spacing: theme.spacing.xxs) {
+        return VStack(spacing: theme.spacing.xxs) {
             Text(node.title)
                 .typographyStyle(theme.typography.bodySemiBold)
                 .foregroundStyle(active ? theme.colors.onAccentText : card.text)
@@ -128,8 +128,9 @@ public struct DSLoopDiagram: View {
             }
         }
         .fixedSize(horizontal: false, vertical: true)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(nodePadding(theme: theme))
+        .multilineTextAlignment(.center)
+        .frame(maxWidth: .infinity)
+        .padding(Self.nodePadding(theme: theme))
         .background(active ? theme.colors.accentOnSurface : card.background,
                     in: RoundedRectangle(cornerRadius: theme.radius.lg, style: .continuous))
         .animation(.easeOut(duration: Self.stepSeconds * Self.dwell / 2), value: active)
