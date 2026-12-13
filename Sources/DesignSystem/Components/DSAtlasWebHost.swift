@@ -4,6 +4,7 @@ import WebKit
 final class AtlasWebCoordinator: NSObject, WKScriptMessageHandler {
     var onHeight: (CGFloat) -> Void
     var onEnded: () -> Void
+    var onReady: () -> Void = {}
     var loaded: (json: String, dark: Bool)?
     var played = 0
 
@@ -14,7 +15,8 @@ final class AtlasWebCoordinator: NSObject, WKScriptMessageHandler {
 
     func userContentController(_ controller: WKUserContentController, didReceive message: WKScriptMessage) {
         if message.name == "atlasState" {
-            DispatchQueue.main.async { self.onEnded() }
+            let ready = message.body as? String == "ready"
+            DispatchQueue.main.async { ready ? self.onReady() : self.onEnded() }
             return
         }
         guard let size = message.body as? [String: Any],
@@ -52,6 +54,12 @@ final class AtlasWebCoordinator: NSObject, WKScriptMessageHandler {
         web.loadFileURL(DSAtlasWebView.Engine.page, allowingReadAccessTo: DSAtlasWebView.Engine.directory)
     }
 
+    static let warm: WKWebView = {
+        let web = WKWebView(frame: .zero)
+        web.loadFileURL(DSAtlasWebView.Engine.page, allowingReadAccessTo: DSAtlasWebView.Engine.directory)
+        return web
+    }()
+
     static func dismantle(_ web: WKWebView) {
         web.configuration.userContentController.removeScriptMessageHandler(forName: "atlasSize")
         web.configuration.userContentController.removeScriptMessageHandler(forName: "atlasState")
@@ -65,6 +73,7 @@ struct AtlasWebHost: NSViewRepresentable {
     let plays: Int
     let onHeight: (CGFloat) -> Void
     let onEnded: () -> Void
+    let onReady: () -> Void
 
     func makeCoordinator() -> AtlasWebCoordinator { AtlasWebCoordinator(onHeight: onHeight, onEnded: onEnded) }
 
@@ -73,6 +82,7 @@ struct AtlasWebHost: NSViewRepresentable {
     func updateNSView(_ web: WKWebView, context: Context) {
         context.coordinator.onHeight = onHeight
         context.coordinator.onEnded = onEnded
+        context.coordinator.onReady = onReady
         context.coordinator.update(web, json: json, dark: dark, plays: plays)
     }
 
@@ -87,6 +97,7 @@ struct AtlasWebHost: UIViewRepresentable {
     let plays: Int
     let onHeight: (CGFloat) -> Void
     let onEnded: () -> Void
+    let onReady: () -> Void
 
     func makeCoordinator() -> AtlasWebCoordinator { AtlasWebCoordinator(onHeight: onHeight, onEnded: onEnded) }
 
@@ -95,6 +106,7 @@ struct AtlasWebHost: UIViewRepresentable {
     func updateUIView(_ web: WKWebView, context: Context) {
         context.coordinator.onHeight = onHeight
         context.coordinator.onEnded = onEnded
+        context.coordinator.onReady = onReady
         context.coordinator.update(web, json: json, dark: dark, plays: plays)
     }
 

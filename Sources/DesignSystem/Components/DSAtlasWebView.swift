@@ -6,6 +6,8 @@ public struct DSAtlasWebView: View {
     @State private var reported: CGFloat = 0
     @State private var playback = Playback.ready
     @State private var plays = 0
+    @State private var ready = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private let json: String
     private let playLabel: LocalizedStringKey
@@ -20,14 +22,20 @@ public struct DSAtlasWebView: View {
     public var body: some View {
         VStack(alignment: .leading, spacing: Metrics.buttonGap) {
             AtlasWebHost(json: json, dark: colorScheme == .dark, plays: plays,
-                         onHeight: { reported = $0 }, onEnded: { playback = .ended })
+                         onHeight: { reported = $0 }, onEnded: { playback = .ended },
+                         onReady: { withAnimation(reduceMotion ? nil : Metrics.reveal) { ready = true } })
                 .frame(maxWidth: .infinity)
                 .frame(height: Metrics.height(reported: reported))
+                .opacity(ready ? 1 : 0)
             DSButton(playback.showsReplay ? replayLabel : playLabel, action: play)
                 .icon(.play)
                 .buttonStyle(.outlined)
                 .buttonSize(.small)
         }
+    }
+
+    @MainActor public static func prewarm() {
+        _ = AtlasWebCoordinator.warm
     }
 
     private func play() {
@@ -43,6 +51,7 @@ public struct DSAtlasWebView: View {
 
     public enum Metrics {
         public static let buttonGap = SpacingTokens.shared.md
+        public static let reveal = Animation.easeOut(duration: 0.25)
 
         public static func height(reported: CGFloat) -> CGFloat {
             max(reported, 0)
