@@ -189,6 +189,10 @@ A close or cancel glyph is always `DSIcon.xmark`. `DSIcon.x` is the X brand logo
 
 Lesson and article prose (paragraphs a person reads, not short card text) uses `largeRegular` 18; its key line (takeaway) uses `largeSemiBold` 18. `body` 16 stays for short text inside cards and controls.
 
+### Loop diagrams in an app
+
+- A concept that cycles (a lifecycle, a feedback loop, three parties around a gap) is a `DSLoopDiagram`, not an atlas: 3 nodes on a triangle, 4 on a diamond, straight wires with an arrow per edge or an edge label (caption on the page colour) in its place. Nodes are `card` surface boxes (title `bodySemiBold`, detail `captionRegular`, radius `lg`); a dot in `accentOnSurface` rests on each node then travels to the next while that node fills with `accentOnSurface`. Static under Reduce Motion. It sits straight on the screen, like an atlas.
+
 ### Atlas diagrams in an app
 
 - An embedded atlas has no container background: it sits straight on the screen (transparent board), never on an inset or the white overlay.
