@@ -48,8 +48,8 @@ public struct DSLoopDiagram: View {
         return Phase(from: step % count, to: (step + 1) % count, travel: travel)
     }
 
-    static func height(theme: ThemeConfiguration) -> CGFloat { theme.spacing.xxxxl * 6 }
-    static func nodeHeight(theme: ThemeConfiguration) -> CGFloat { theme.spacing.xxxxl * 2 }
+    static func height(theme: ThemeConfiguration) -> CGFloat { theme.spacing.xxxxl * 8 }
+    static func nodeHeight(theme: ThemeConfiguration) -> CGFloat { theme.spacing.xxxxl * 3 }
 
     static func nodeWidth(for width: CGFloat, theme: ThemeConfiguration) -> CGFloat {
         min(theme.spacing.xxxxl * 4, (width - theme.spacing.md) / 2)
@@ -117,22 +117,23 @@ public struct DSLoopDiagram: View {
 
     private func node(_ node: Node, active: Bool) -> some View {
         let card = theme.colors.surface(.card)
+        let shape = RoundedRectangle(cornerRadius: theme.radius.xl, style: .continuous)
         return VStack(spacing: theme.spacing.xxs) {
             Text(node.title)
                 .typographyStyle(theme.typography.largeSemiBold)
-                .foregroundStyle(active ? theme.colors.onAccentText : card.text)
+                .foregroundStyle(card.text)
             if let detail = node.detail {
                 Text(detail)
                     .typographyStyle(theme.typography.largeRegular)
-                    .foregroundStyle(active ? theme.colors.onAccentText : card.supporting)
+                    .foregroundStyle(card.supporting)
             }
         }
         .fixedSize(horizontal: false, vertical: true)
         .multilineTextAlignment(.center)
         .frame(maxWidth: .infinity)
         .padding(Self.nodePadding(theme: theme))
-        .background(active ? theme.colors.accentOnSurface : card.background,
-                    in: RoundedRectangle(cornerRadius: theme.radius.lg, style: .continuous))
+        .background(card.background, in: shape)
+        .overlay(shape.strokeBorder(theme.colors.accentOnSurface, lineWidth: theme.borders.widthMd).opacity(active ? 1 : 0))
         .animation(.easeOut(duration: Self.stepSeconds * Self.dwell / 2), value: active)
     }
 
