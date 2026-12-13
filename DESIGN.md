@@ -152,6 +152,7 @@ Stat card anatomy: title `h4` + one semantic tag badge (delta) in a row, caption
 
 ### Text fields
 
+- A field is sized to the answer it expects: one word or a short phrase (a fill-in-the-blank, a name) is a one-line `DSTextField`; an explanation is a `DSTextArea`. Never a tall text area for one word.
 | Field sits on | Field background | Swift | Web |
 |---|---|---|---|
 | Page | `surfaceNeutral2` | `DSTextArea` (reads `\.dsSurface`) | `.input--filled` |
