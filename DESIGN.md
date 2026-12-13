@@ -195,9 +195,11 @@ Lesson and article prose (paragraphs a person reads, not short card text) uses `
 
 ### Loop diagrams in an app
 
-- A concept that cycles (a lifecycle, a feedback loop, three parties around a gap) is a `DSLoopDiagram`, not an atlas: 3 nodes on a triangle, 4 on a diamond, straight wires with an arrow per edge or an edge label (`body` 16 on the page colour) in its place. Nodes are `card` surface boxes with the card padding `spacing.xl` and centred text (title `largeSemiBold` 18, detail `bodyRegular` 16, radius `lg`); an edge label draws above the travelling dot; a dot in `accentOnSurface` rests on each node then travels to the next while that node fills with `accentOnSurface`. Static under Reduce Motion. It sits straight on the screen, like an atlas.
+- A concept that cycles (a lifecycle, a feedback loop, three parties around a gap) is a `DSLoopDiagram`, not an atlas: 3 nodes on a triangle, 4 on a diamond, straight wires with an arrow per edge or an edge label (`largeRegular` 18 on the page colour) in its place. Nodes are `card` surface boxes with the card padding `spacing.xl` and centred text (title `largeSemiBold` 18, detail `largeRegular` 18, radius `lg`); an edge label draws above the travelling dot; a dot in `accentOnSurface` rests on each node then travels to the next while that node fills with `accentOnSurface`. Static under Reduce Motion. It sits straight on the screen, like an atlas.
 
 ### Atlas diagrams in an app
+
+- Text in a diagram (atlas card, loop node, edge label) uses the lesson body type: titles `largeSemiBold` 18, descriptions `largeRegular` 18 and allowed to wrap, never a smaller `small` or `body` 16. Panels and cards in an embedded atlas take the card padding `spacing.xl` (32) like every app card.
 
 - An embedded atlas has no container background: it sits straight on the screen (transparent board), never on an inset or the white overlay.
 - An embedded atlas has no padding or margin of its own: its panels touch the column edges like any card. The engine's fit writes an inline stage margin, so the embed override is `!important`. Cards in a panel fill the panel width in equal columns, so the outer cards touch the panel padding on both sides, with `space-xxxxl` (64) between columns so the wire between two cards stays long enough to read. It stays hidden until the page has laid out (fonts loaded, two frames), then fades in; the app warms the web engine at launch (`DSAtlasWebView.prewarm()`), so the board never flashes half drawn.
