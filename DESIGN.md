@@ -164,6 +164,13 @@ While recording a spoken answer, `DSVoiceRecorderBar` takes the field's place wi
 
 A close or cancel glyph is always `DSIcon.xmark`. `DSIcon.x` is the X brand logo and never means close.
 
+### Quiz and answer screens
+
+- One column on every width, iPad included: prompt card, then answer card, then the Big `filledA` submit, spread over the screen with the `spacing.sm` app container. Never squeeze two columns into a reading-width frame.
+- A text field inside a labelled card takes no title of its own: the card label already names it.
+- Choice keys (confidence 1 to 5 and similar) on a card use the `inset` surface so they read as controls; their label is `caption` 14, never `tiny` (10) or 12.
+- A row of keys that does not fit moves under its label instead of overflowing the card.
+
 ### Widgets and Live Activities
 
 A home or Lock Screen widget and a Live Activity are drawn with `DSWidgetTipCard` on the `hero` surface (`surfacePrimary100`, text `textNeutral05`, supporting text at `textOpacity75`); the host paints `DSWidgetTipCard.background(theme:)` with `containerBackground` or `activityBackgroundTint`. Density follows the space: `compact` (headline `bodyBold`, no detail) for small and Lock Screen widgets, `regular` (headline `h5`, detail `body` up to 5 lines) for medium widgets and the Live Activity, `expanded` (headline `h4`, full detail, the example) for large widgets. Eyebrow `caption`, footnote and position `captionRegular`; padding `md`, `lg`, `xl` by density, gap `xs`. Never a raw colour or `Font.system` in a widget.
