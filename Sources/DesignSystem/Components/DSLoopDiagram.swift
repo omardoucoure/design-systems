@@ -111,6 +111,9 @@ public struct DSLoopDiagram: View {
         return ZStack(alignment: .topLeading) {
             wire(centers).stroke(page.dim, lineWidth: theme.borders.widthMd)
             arrows(centers).fill(page.dim)
+            if let frame, let hop = frame.hop {
+                bubble(centers, hop: hop, travel: frame.travel)
+            }
             ForEach(Array(edges.prefix(centers.count).enumerated()), id: \.offset) { index, label in
                 if let label {
                     Text(label)
@@ -127,9 +130,6 @@ public struct DSLoopDiagram: View {
                     .frame(width: nodeWidth)
                     .position(centers[index])
             }
-            if let frame, let hop = frame.hop {
-                bubble(centers, hop: hop, travel: frame.travel)
-            }
         }
     }
 
@@ -144,6 +144,7 @@ public struct DSLoopDiagram: View {
         let shape = RoundedRectangle(cornerRadius: theme.radius.xl, style: .continuous)
         return ZStack {
             nodeText(node, title: card.text, detail: card.supporting)
+                .mask(alignment: .leading) { trailing(fill) }
             nodeText(node, title: theme.colors.onAccentText, detail: theme.colors.onAccentText)
                 .mask(alignment: .leading) { leading(fill) }
         }
@@ -160,6 +161,14 @@ public struct DSLoopDiagram: View {
     private func leading(_ fraction: Double) -> some View {
         GeometryReader { geo in
             Rectangle().frame(width: geo.size.width * fraction)
+        }
+    }
+
+    private func trailing(_ fraction: Double) -> some View {
+        GeometryReader { geo in
+            Rectangle()
+                .frame(width: geo.size.width * (1 - fraction))
+                .offset(x: geo.size.width * fraction)
         }
     }
 
