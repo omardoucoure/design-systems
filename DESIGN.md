@@ -181,7 +181,7 @@ A close or cancel glyph is always `DSIcon.xmark`. `DSIcon.x` is the X brand logo
 - Choice keys (confidence 1 to 5 and similar) on a card use the `inset` surface so they read as controls; their label is `caption` 14, never `tiny` (10) or 12.
 - A row of keys that does not fit moves under its label instead of overflowing the card.
 - A graded answer shows `DSResultMark` at the top of the result: a green (`success`) check when correct, a red (`error`) cross otherwise (partial counts as wrong), popping in with a spring and a matching haptic; static when Reduce Motion is on.
-- A question with several parts gets one field per part: an explanation is a `DSTextArea` titled with its part, a list of N items is N numbered single-line `DSTextField`s under the list title. Every field, area or single line, takes its fill from the surface below it (on a card: `surfaceNeutral3`).
+- A question with several parts gets one field per part: each part has its title above its fields (`bodySemiBold`), then a `DSTextArea` for an explanation or N numbered single-line `DSTextField`s for a list of N. Every field, area or single line, takes its fill from the surface below it (on a card: `surfaceNeutral3`).
 
 ### Long reading text
 
