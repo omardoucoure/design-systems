@@ -64,6 +64,11 @@ final class DSAtlasWebViewSpecTests: XCTestCase {
         XCTAssertTrue(html.contains(#".at-panel[data-dir="row"] .at-cards { column-gap: var(--at-row-space); }"#))
     }
 
+    func testTheCardDetailFitsInsideTheEmbeddedBoard() throws {
+        let html = try String(contentsOf: DSAtlasWebView.Engine.page, encoding: .utf8)
+        XCTAssertTrue(html.contains("html.is-embed .at-detail { left: var(--space-sm); right: var(--space-sm); bottom: var(--space-sm); width: auto; }"))
+    }
+
     func testTheNativeBoardIsGone() {
         let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
         let path = root.appendingPathComponent("Sources/DesignSystem/Components/DSAtlasBoard.swift").path
