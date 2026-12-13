@@ -182,6 +182,10 @@ A close or cancel glyph is always `DSIcon.xmark`. `DSIcon.x` is the X brand logo
 - A row of keys that does not fit moves under its label instead of overflowing the card.
 - A graded answer shows `DSResultMark` at the top of the result: a green (`success`) check when correct, a red (`error`) cross otherwise (partial counts as wrong), popping in with a spring and a matching haptic; static when Reduce Motion is on.
 
+### Long reading text
+
+Lesson and article prose (paragraphs a person reads, not short card text) uses `largeRegular` 18; its key line (takeaway) uses `largeSemiBold` 18. `body` 16 stays for short text inside cards and controls.
+
 ### Atlas diagrams in an app
 
 - An embedded atlas sits on the `surface-inset` token with the card radius (`radius.xl`), never the white overlay.
