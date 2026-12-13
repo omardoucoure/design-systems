@@ -3,7 +3,6 @@ import WebKit
 
 public struct DSAtlasWebView: View {
     @Environment(\.colorScheme) private var colorScheme
-    @Environment(\.theme) private var theme
     @State private var reported: CGFloat = 0
     @State private var playback = Playback.ready
     @State private var plays = 0
@@ -24,7 +23,6 @@ public struct DSAtlasWebView: View {
                          onHeight: { reported = $0 }, onEnded: { playback = .ended })
                 .frame(maxWidth: .infinity)
                 .frame(height: Metrics.height(reported: reported))
-                .clipShape(RoundedRectangle(cornerRadius: Metrics.radius(theme: theme)))
             DSButton(playback.showsReplay ? replayLabel : playLabel, action: play)
                 .icon(.play)
                 .buttonStyle(.outlined)
@@ -45,8 +43,6 @@ public struct DSAtlasWebView: View {
 
     public enum Metrics {
         public static let buttonGap = SpacingTokens.shared.md
-
-        public static func radius(theme: ThemeConfiguration) -> CGFloat { theme.radius.xl }
 
         public static func height(reported: CGFloat) -> CGFloat {
             max(reported, 0)
@@ -72,7 +68,7 @@ public struct DSAtlasWebView: View {
             let style = dark ? "darkRounded" : "lightRounded"
             return "document.documentElement.dataset.brand = \"coralCamo\"; "
                 + "document.documentElement.dataset.style = \"\(style)\"; "
-                + "document.documentElement.style.setProperty(\"--at-bg\", \"var(--surface-inset)\"); "
+                + "document.documentElement.style.setProperty(\"--at-bg\", \"transparent\"); "
                 + "window.ATLAS_EMBED = true; "
                 + "window.ATLAS = \(json);"
         }

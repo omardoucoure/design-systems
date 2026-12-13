@@ -188,7 +188,8 @@ Lesson and article prose (paragraphs a person reads, not short card text) uses `
 
 ### Atlas diagrams in an app
 
-- An embedded atlas sits on the `surface-inset` token with the card radius (`radius.xl`), never the white overlay.
+- An embedded atlas has no container background: it sits straight on the screen (transparent board), never on an inset or the white overlay.
+- Cards side by side in one panel spread to its two edges (the first at the far left, the last at the far right), never centred as a group.
 - Cards side by side in a panel keep the same gap as between panels (`--at-row-space`, `space-xl`), wider than the panel padding.
 - Tapping a card opens its detail inside the board, inset `space-sm` on every side, never sliding past the edge.
 - A wire joins only cards that are related: cards of different panels are independent, so the walk plays one panel after another with no wire between panels.

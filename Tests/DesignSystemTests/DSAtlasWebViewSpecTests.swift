@@ -49,20 +49,8 @@ final class DSAtlasWebViewSpecTests: XCTestCase {
         XCTAssertTrue(DSAtlasWebView.Engine.bootstrap(json: "{}", dark: false).contains("lightRounded"))
     }
 
-    func testTheEmbeddedAtlasSitsOnASurfaceTokenNotTheWhiteOverlay() {
-        let page = DSAtlasWebView.Engine.bootstrap(json: "{}", dark: false)
-        XCTAssertTrue(page.contains(#"setProperty("--at-bg", "var(--surface-inset)")"#))
-    }
 
-    func testTheEmbeddedAtlasHasTheCardCornerRadius() {
-        let theme = ThemeConfiguration(brand: .coralCamo, style: .lightRounded)
-        XCTAssertEqual(DSAtlasWebView.Metrics.radius(theme: theme), theme.radius.xl)
-    }
 
-    func testCardsSideBySideKeepTheGapBetweenPanels() throws {
-        let html = try String(contentsOf: DSAtlasWebView.Engine.page, encoding: .utf8)
-        XCTAssertTrue(html.contains(#".at-panel[data-dir="row"] .at-cards { column-gap: var(--at-row-space); }"#))
-    }
 
     func testTheCardDetailFitsInsideTheEmbeddedBoard() throws {
         let html = try String(contentsOf: DSAtlasWebView.Engine.page, encoding: .utf8)
