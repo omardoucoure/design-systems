@@ -200,7 +200,7 @@ Lesson and article prose (paragraphs a person reads, not short card text) uses `
 ### Atlas diagrams in an app
 
 - An embedded atlas has no container background: it sits straight on the screen (transparent board), never on an inset or the white overlay.
-- An embedded atlas has no padding or margin of its own: its panels touch the column edges like any card. The engine's fit writes an inline stage margin, so the embed override is `!important`. Cards in a panel fill the panel width in equal columns, so the outer cards touch the panel padding on both sides. It stays hidden until the page has laid out (fonts loaded, two frames), then fades in; the app warms the web engine at launch (`DSAtlasWebView.prewarm()`), so the board never flashes half drawn.
+- An embedded atlas has no padding or margin of its own: its panels touch the column edges like any card. The engine's fit writes an inline stage margin, so the embed override is `!important`. Cards in a panel fill the panel width in equal columns, so the outer cards touch the panel padding on both sides, with `space-xxxxl` (64) between columns so the wire between two cards stays long enough to read. It stays hidden until the page has laid out (fonts loaded, two frames), then fades in; the app warms the web engine at launch (`DSAtlasWebView.prewarm()`), so the board never flashes half drawn.
 - Cards side by side in one panel spread to its two edges (the first at the far left, the last at the far right), never centred as a group.
 - Cards side by side in a panel keep the same gap as between panels (`--at-row-space`, `space-xl`), wider than the panel padding.
 - Tapping a card opens its detail inside the board, inset `space-sm` on every side, never sliding past the edge.
