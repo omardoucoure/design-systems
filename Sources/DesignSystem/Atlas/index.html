@@ -10,6 +10,8 @@
 html.is-embed { --at-gap: var(--space-xl); --type-large-regular: 400 18px/1.5 var(--font-sans); }
 html.is-embed .at-card b { font: var(--type-large-semi); }
 html.is-embed .at-card .at-det { font: var(--type-large-regular); white-space: normal; }
+html.is-embed .at-card.is-run b, html.is-embed .at-card.is-run .at-det { background-image: linear-gradient(90deg, var(--at-on-done) calc(var(--cut, 0px) - var(--at-gap)), var(--at-text) calc(var(--cut, 0px) - var(--at-gap))); }
+html.is-embed .at-wires marker path { display: none; }
 html.is-embed .at-stage { margin: 0 !important; }
 html.is-embed .at-board { padding: 0; }
 html.is-embed .at-panel[data-dir="grid"] .at-cards { grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr)); column-gap: var(--space-xxxxl); }

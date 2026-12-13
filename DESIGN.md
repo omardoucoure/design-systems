@@ -201,6 +201,7 @@ Lesson and article prose (paragraphs a person reads, not short card text) uses `
 
 ### Atlas diagrams in an app
 
+- A running atlas card switches its text colour exactly at the fill edge: the cut is measured from the text start (card edge plus the card padding), so no text falls dark on the dark card. An embedded atlas shows no arrowheads: the flowing dots and the bubble give the direction, and the bubble never ends its hop on top of an arrow.
 - An embedded atlas plays by itself as soon as it is laid out and starts again when it ends, like a loop diagram; it has no Play or Replay button. Static under Reduce Motion.
 - Text in a diagram (atlas card, loop node, edge label) uses the lesson body type: titles `largeSemiBold` 18, descriptions `largeRegular` 18 and allowed to wrap, never a smaller `small` or `body` 16. Panels and cards in an embedded atlas take the card padding `spacing.xl` (32) like every app card.
 
