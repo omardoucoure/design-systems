@@ -48,13 +48,14 @@ public struct DSLoopDiagram: View {
         return Phase(from: step % count, to: (step + 1) % count, travel: travel)
     }
 
-    static func height(theme: ThemeConfiguration) -> CGFloat { theme.spacing.xxxxl * 5 }
-    static func nodeHeight(theme: ThemeConfiguration) -> CGFloat { theme.spacing.xxxxl }
+    static func height(theme: ThemeConfiguration) -> CGFloat { theme.spacing.xxxxl * 6 }
+    static func nodeHeight(theme: ThemeConfiguration) -> CGFloat { theme.spacing.xxxxl * 2 }
 
     static func nodeWidth(for width: CGFloat, theme: ThemeConfiguration) -> CGFloat {
-        min(theme.spacing.xxxxl * 3, (width - theme.spacing.md) / 2)
+        min(theme.spacing.xxxxl * 4, (width - theme.spacing.md) / 2)
     }
 
+    static func nodePadding(theme: ThemeConfiguration) -> CGFloat { theme.spacing.xl }
     static func animates(reduceMotion: Bool) -> Bool { !reduceMotion }
 
     public var body: some View {
@@ -89,6 +90,12 @@ public struct DSLoopDiagram: View {
         return ZStack(alignment: .topLeading) {
             wire(centers).stroke(page.dim, lineWidth: theme.borders.widthMd)
             arrows(centers).fill(page.dim)
+            if let phase {
+                Circle()
+                    .fill(theme.colors.accentOnSurface)
+                    .frame(width: theme.spacing.sm, height: theme.spacing.sm)
+                    .position(point(centers, phase))
+            }
             ForEach(Array(edges.prefix(centers.count).enumerated()), id: \.offset) { index, label in
                 if let label {
                     Text(label)
@@ -99,12 +106,6 @@ public struct DSLoopDiagram: View {
                         .background(page.background, in: Capsule())
                         .position(midpoint(centers, index))
                 }
-            }
-            if let phase {
-                Circle()
-                    .fill(theme.colors.accentOnSurface)
-                    .frame(width: theme.spacing.sm, height: theme.spacing.sm)
-                    .position(point(centers, phase))
             }
             ForEach(nodes.indices, id: \.self) { index in
                 node(nodes[index], active: phase?.from == index)
@@ -128,7 +129,7 @@ public struct DSLoopDiagram: View {
         }
         .fixedSize(horizontal: false, vertical: true)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(theme.spacing.md)
+        .padding(nodePadding(theme: theme))
         .background(active ? theme.colors.accentOnSurface : card.background,
                     in: RoundedRectangle(cornerRadius: theme.radius.lg, style: .continuous))
         .animation(.easeOut(duration: Self.stepSeconds * Self.dwell / 2), value: active)

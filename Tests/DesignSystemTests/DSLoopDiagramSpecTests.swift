@@ -30,6 +30,11 @@ final class DSLoopDiagramSpecTests: XCTestCase {
         XCTAssertLessThanOrEqual(DSLoopDiagram.nodeWidth(for: width, theme: theme) * 2 + theme.spacing.md, width)
     }
 
+    func testANodeHasTheCardPadding() {
+        let theme = ThemeConfiguration(brand: .coralCamo, style: .darkRounded)
+        XCTAssertEqual(DSLoopDiagram.nodePadding(theme: theme), theme.spacing.xl)
+    }
+
     func testTheLoopIsStillUnderReduceMotion() {
         XCTAssertTrue(DSLoopDiagram.animates(reduceMotion: false))
         XCTAssertFalse(DSLoopDiagram.animates(reduceMotion: true))
