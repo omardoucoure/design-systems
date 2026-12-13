@@ -154,6 +154,10 @@ Stat card anatomy: title `h4` + one semantic tag badge (delta) in a row, caption
 
 - Progress across a few ordered stages (chapters then an exam) is a headline percentage with its caption on one line, then one `DSProgressBar` per stage (height `spacing.xs`, fill the surface text, track the text at `textOpacity50`) lined up over the stat column of that stage. Never a dotted semicircular gauge for it: at low progress the gauge reads as empty dots.
 
+### Reading then answering
+
+- A form that tests what a page taught never sits under the reading: the reading ends with its own button (named after the next step, e.g. Check yourself) and the form opens alone on the next page, so the answer is recalled, not copied from just above.
+
 ### Text fields
 
 - A field is sized to the answer it expects: one word or a short phrase (a fill-in-the-blank, a name) is a one-line `DSTextField`; an explanation is a `DSTextArea`. Never a tall text area for one word.
