@@ -159,9 +159,9 @@ Stat card anatomy: title `h4` + one semantic tag badge (delta) in a row, caption
 ### Reading then answering
 
 - A form that tests what a page taught never sits under the reading: the reading ends with its own button (named after the next step, e.g. Check yourself) and the form opens alone on the next page, so the answer is recalled, not copied from just above.
-- A form with several answers groups each answer in its own inset card labelled with what it asks, and its graded result sits inside that card as one `DSBanner` (success, warning, error or neutral; title the verdict, message one line of feedback). Never a loose badge with free text under it: the eye must tie each result to its answer at a glance.
+- A form with several answers groups each answer in its own inset card titled with what it asks (the same type as the question, never a 14 pt eyebrow), the verdict a `DSTag` on the right of that title, and its feedback and, on demand, its reference answer sit in one `DSBanner` under the field (message only, same 16 pt as the field). Two blocks per answer at most: the field and the banner. Never a loose badge with free text under it: the eye must tie each result to its answer at a glance.
 - A graded form has one filled button at a time: the check action until it has run, then the next step; actions already done turn outlined. A reference answer is shown only on demand after checking, never under the fields.
-- The status tints (`errorBg`, `warningBg`, `successBg`, `infoBg`) are light in both modes (the Figma export has no dark value), so text on them is dark ink in both modes: `textNeutral8` in light, `textNeutral05` in dark (`DSBannerStyle.messageColor`). Never the page's text colour on a tint.
+- The status tints (`errorBg`, `warningBg`, `successBg`, `infoBg`) are light in both modes (the Figma export has no dark value), so text on them is dark ink in both modes (`ThemeConfiguration.inkOnStatusTint`: `textNeutral9` in light, `textNeutral05` in dark), for `DSBanner` messages and `DSTag` status labels alike. Never the page's text colour and never the status colour itself on its own tint (orange on cream reads at 1.8:1); the tint carries the status.
 
 ### Text fields
 

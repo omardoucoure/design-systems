@@ -20,12 +20,12 @@ final class DSTagSpecTests: XCTestCase {
 
     func testSuccessTagUsesValidatedTintAndText() {
         XCTAssertEqual(DSTag.background(for: .success, theme: theme), theme.colors.successBg)
-        XCTAssertEqual(DSTag.foreground(for: .success, theme: theme), theme.colors.success)
+        XCTAssertEqual(DSTag.foreground(for: .success, theme: theme), theme.colors.textNeutral9)
     }
 
     func testErrorTagUsesErrorTintAndText() {
         XCTAssertEqual(DSTag.background(for: .error, theme: theme), theme.colors.errorBg)
-        XCTAssertEqual(DSTag.foreground(for: .error, theme: theme), theme.colors.error)
+        XCTAssertEqual(DSTag.foreground(for: .error, theme: theme), theme.colors.textNeutral9)
     }
 
     func testNeutralTagUsesBorderDefaultAndNeutralText() {

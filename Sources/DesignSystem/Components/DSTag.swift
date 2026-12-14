@@ -59,10 +59,10 @@ public struct DSTag: View {
     public static func foreground(for variant: DSTagVariant, theme: ThemeConfiguration) -> Color {
         switch variant {
         case .brand:   return theme.colors.surfaceSecondary120
-        case .success: return theme.colors.success
-        case .warn:    return theme.colors.warning
-        case .error:   return theme.colors.error
-        case .info:    return theme.colors.infoFocus
+        case .success: return theme.inkOnStatusTint
+        case .warn:    return theme.inkOnStatusTint
+        case .error:   return theme.inkOnStatusTint
+        case .info:    return theme.inkOnStatusTint
         case .neutral: return theme.colors.textNeutral8
         case .strong:  return theme.colors.textNeutral05
         }

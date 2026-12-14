@@ -1,13 +1,18 @@
 import SwiftUI
 
+extension ThemeConfiguration {
+    public var inkOnStatusTint: Color {
+        isDark ? colors.textNeutral05 : colors.textNeutral9
+    }
+}
+
 enum DSBannerStyle {
     static func messageTypography(_ typography: TypographyTokens) -> TypographyStyle {
         typography.bodyRegular
     }
 
     static func messageColor(_ severity: DSAlertSeverity, theme: ThemeConfiguration) -> Color {
-        guard theme.isDark, severity != .neutral else { return theme.colors.textNeutral8 }
-        return theme.colors.textNeutral05
+        severity == .neutral ? theme.colors.textNeutral8 : theme.inkOnStatusTint
     }
 }
 
