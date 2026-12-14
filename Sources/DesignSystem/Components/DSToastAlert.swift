@@ -29,8 +29,8 @@ enum DSToastAlertStyle {
         typography.caption
     }
 
-    static func textColor(from colors: ColorTokens) -> Color {
-        colors.textNeutral9
+    static func textColor(theme: ThemeConfiguration) -> Color {
+        theme.inkOnStatusTint
     }
 
     static func hasLeadingChip(_ type: DSToastAlertType) -> Bool {
@@ -100,12 +100,12 @@ public struct DSToastAlert: View {
             if let _title {
                 Text(_title)
                     .typographyStyle(DSToastAlertStyle.titleTypography(theme.typography))
-                    .foregroundStyle(DSToastAlertStyle.textColor(from: theme.colors))
+                    .foregroundStyle(DSToastAlertStyle.textColor(theme: theme))
             }
             if let _message {
                 Text(_message)
                     .typographyStyle(DSToastAlertStyle.messageTypography(theme.typography))
-                    .foregroundStyle(DSToastAlertStyle.textColor(from: theme.colors))
+                    .foregroundStyle(DSToastAlertStyle.textColor(theme: theme))
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
@@ -113,7 +113,7 @@ public struct DSToastAlert: View {
     }
 
     private var chip: some View {
-        DSIconImage(.messageAlert, size: 20, color: DSToastAlertStyle.textColor(from: theme.colors))
+        DSIconImage(.messageAlert, size: 20, color: theme.colors.textNeutral9)
             .padding(.horizontal, theme.spacing.sm)
             .padding(.vertical, theme.spacing.xxs)
             .background(theme.colors.surfaceNeutral2, in: Capsule())
@@ -123,11 +123,11 @@ public struct DSToastAlert: View {
         Group {
             if let _onDismiss {
                 Button(action: _onDismiss) {
-                    DSIconImage(.xmark, size: 20, color: DSToastAlertStyle.textColor(from: theme.colors))
+                    DSIconImage(.xmark, size: 20, color: DSToastAlertStyle.textColor(theme: theme))
                 }
                 .buttonStyle(.plain)
             } else {
-                DSIconImage(.xmark, size: 20, color: DSToastAlertStyle.textColor(from: theme.colors))
+                DSIconImage(.xmark, size: 20, color: DSToastAlertStyle.textColor(theme: theme))
             }
         }
         .padding(.vertical, theme.spacing.xxs)

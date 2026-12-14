@@ -37,7 +37,9 @@ final class DSToastAlertSpecTests: XCTestCase {
     }
 
     func testTextColorIsNeutral9() {
-        XCTAssertEqual(DSToastAlertStyle.textColor(from: theme.colors), theme.colors.textNeutral9)
+        XCTAssertEqual(DSToastAlertStyle.textColor(theme: theme), theme.colors.textNeutral9)
+        let dark = ThemeConfiguration(brand: .coralCamo, style: .darkRounded)
+        XCTAssertEqual(DSToastAlertStyle.textColor(theme: dark), dark.colors.textNeutral05)
     }
 
     func testLeadingChipOnlyForWarningAndError() {
