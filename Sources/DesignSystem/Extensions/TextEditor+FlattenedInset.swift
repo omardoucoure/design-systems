@@ -7,19 +7,25 @@ import AppKit
 #endif
 
 extension View {
-    func flattenedTextContainerInset() -> some View {
-        modifier(FlattenedTextContainerInset())
+    func flattenedTextContainerInset(kern: CGFloat, text: String) -> some View {
+        modifier(FlattenedTextContainerInset(kern: kern, text: text))
     }
 }
 
 private struct FlattenedTextContainerInset: ViewModifier {
+    let kern: CGFloat
+    let text: String
+
     func body(content: Content) -> some View {
-        content.background(TextContainerInsetFlattener())
+        content.background(TextContainerInsetFlattener(kern: kern, text: text))
     }
 }
 
 #if canImport(UIKit)
 private struct TextContainerInsetFlattener: UIViewRepresentable {
+    let kern: CGFloat
+    let text: String
+
     func makeUIView(context: Context) -> UIView {
         let probe = UIView(frame: .zero)
         probe.isUserInteractionEnabled = false
@@ -33,6 +39,9 @@ private struct TextContainerInsetFlattener: UIViewRepresentable {
             textView.textContainerInset = UIEdgeInsets(top: inset.height, left: inset.width,
                                                        bottom: inset.height, right: inset.width)
             textView.textContainer.lineFragmentPadding = DSTextArea.Geometry.editorLineFragmentPadding
+            textView.typingAttributes[.kern] = kern
+            textView.textStorage.addAttribute(.kern, value: kern,
+                                              range: NSRange(location: 0, length: textView.textStorage.length))
         }
     }
 }
@@ -49,6 +58,9 @@ private extension UIView {
 }
 #elseif canImport(AppKit)
 private struct TextContainerInsetFlattener: NSViewRepresentable {
+    let kern: CGFloat
+    let text: String
+
     func makeNSView(context: Context) -> NSView {
         NSView(frame: .zero)
     }
@@ -58,6 +70,9 @@ private struct TextContainerInsetFlattener: NSViewRepresentable {
             guard let textView = probe.enclosingTextView else { return }
             textView.textContainerInset = DSTextArea.Geometry.editorTextContainerInset
             textView.textContainer?.lineFragmentPadding = DSTextArea.Geometry.editorLineFragmentPadding
+            textView.typingAttributes[.kern] = kern
+            textView.textStorage?.addAttribute(.kern, value: kern,
+                                               range: NSRange(location: 0, length: textView.textStorage?.length ?? 0))
         }
     }
 }

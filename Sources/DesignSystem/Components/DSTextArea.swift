@@ -96,7 +96,7 @@ public struct DSTextArea: View {
                     .foregroundStyle(Self.textColor(theme: theme))
                     .scrollContentBackground(.hidden)
                     .scrollIndicators(.hidden)
-                    .flattenedTextContainerInset()
+                    .flattenedTextContainerInset(kern: theme.typography.bodyRegular.tracking, text: _text)
                     .padding(.top, Geometry.editorTopInset)
                     .padding(.leading, Geometry.editorLeadingInset)
                     .frame(minHeight: _minHeight)
