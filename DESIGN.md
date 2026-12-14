@@ -165,7 +165,7 @@ Stat card anatomy: title `h4` + one semantic tag badge (delta) in a row, caption
 
 ### Text fields
 
-- Typed text has the same letter spacing as any other text of its style: `DSTextArea` applies the `bodyRegular` tracking as kern on the native text view (`TextEditor` alone ignores `.tracking`, so typed text ran 3% wider than a banner at the same 16 pt). The probe that reaches that native view sits in a `.background`, a sibling of the editor, so it searches each ancestor's subtree, nearest first; walking up superviews alone never meets the editor.
+- Typed text has the same letter spacing as any other text of its style: `DSTextArea` applies the `bodyRegular` tracking as kern on the native text view (`TextEditor` alone ignores `.tracking`, so typed text ran 3% wider than a banner at the same 16 pt). The probe that reaches that native view sits in a `.background`, a sibling of the editor, and SwiftUI hosts every native view side by side, so it picks the native text view whose centre on screen is closest to its own; walking up superviews never meets the editor, and the first text view found is always the first field of the form.
 - A field is sized to the answer it expects: one word or a short phrase (a fill-in-the-blank, a name) is a one-line `DSTextField`; an explanation is a `DSTextArea`. Never a tall text area for one word.
 | Field sits on | Field background | Swift | Web |
 |---|---|---|---|

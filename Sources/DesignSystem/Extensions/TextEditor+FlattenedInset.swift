@@ -48,17 +48,20 @@ private struct TextContainerInsetFlattener: UIViewRepresentable {
 
 private extension UIView {
     var enclosingTextView: UITextView? {
-        var candidate: UIView? = superview
-        while let view = candidate {
-            if let textView = view.firstTextView { return textView }
-            candidate = view.superview
+        guard let window else { return nil }
+        let center = convert(CGPoint(x: bounds.midX, y: bounds.midY), to: window)
+        return window.textViews.min { a, b in
+            a.distance(from: center, in: window) < b.distance(from: center, in: window)
         }
-        return nil
     }
 
-    var firstTextView: UITextView? {
-        if let textView = self as? UITextView { return textView }
-        return subviews.lazy.compactMap(\.firstTextView).first
+    var textViews: [UITextView] {
+        (self as? UITextView).map { [$0] } ?? subviews.flatMap(\.textViews)
+    }
+
+    func distance(from point: CGPoint, in window: UIWindow) -> CGFloat {
+        let center = convert(CGPoint(x: bounds.midX, y: bounds.midY), to: window)
+        return hypot(center.x - point.x, center.y - point.y)
     }
 }
 #elseif canImport(AppKit)
@@ -84,20 +87,21 @@ private struct TextContainerInsetFlattener: NSViewRepresentable {
 
 private extension NSView {
     var enclosingTextView: NSTextView? {
-        var candidate: NSView? = superview
-        while let view = candidate {
-            if let textView = view.firstTextView { return textView }
-            candidate = view.superview
+        guard let root = window?.contentView else { return nil }
+        let center = convert(CGPoint(x: bounds.midX, y: bounds.midY), to: nil)
+        return root.textViews.min { a, b in
+            a.distance(from: center) < b.distance(from: center)
         }
-        return nil
     }
 
-    var firstTextView: NSTextView? {
-        if let textView = self as? NSTextView { return textView }
-        if let scrollView = self as? NSScrollView, let textView = scrollView.documentView as? NSTextView {
-            return textView
-        }
-        return subviews.lazy.compactMap(\.firstTextView).first
+    var textViews: [NSTextView] {
+        if let textView = self as? NSTextView { return [textView] }
+        return subviews.flatMap(\.textViews)
+    }
+
+    func distance(from point: CGPoint) -> CGFloat {
+        let frame = (enclosingScrollView ?? self).convert((enclosingScrollView ?? self).bounds, to: nil)
+        return hypot(frame.midX - point.x, frame.midY - point.y)
     }
 }
 #endif
