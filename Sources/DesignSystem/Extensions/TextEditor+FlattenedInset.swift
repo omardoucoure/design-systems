@@ -50,10 +50,15 @@ private extension UIView {
     var enclosingTextView: UITextView? {
         var candidate: UIView? = superview
         while let view = candidate {
-            if let textView = view as? UITextView { return textView }
+            if let textView = view.firstTextView { return textView }
             candidate = view.superview
         }
         return nil
+    }
+
+    var firstTextView: UITextView? {
+        if let textView = self as? UITextView { return textView }
+        return subviews.lazy.compactMap(\.firstTextView).first
     }
 }
 #elseif canImport(AppKit)
@@ -81,14 +86,18 @@ private extension NSView {
     var enclosingTextView: NSTextView? {
         var candidate: NSView? = superview
         while let view = candidate {
-            if let textView = view as? NSTextView { return textView }
-            if let scrollView = view as? NSScrollView,
-               let textView = scrollView.documentView as? NSTextView {
-                return textView
-            }
+            if let textView = view.firstTextView { return textView }
             candidate = view.superview
         }
         return nil
+    }
+
+    var firstTextView: NSTextView? {
+        if let textView = self as? NSTextView { return textView }
+        if let scrollView = self as? NSScrollView, let textView = scrollView.documentView as? NSTextView {
+            return textView
+        }
+        return subviews.lazy.compactMap(\.firstTextView).first
     }
 }
 #endif
