@@ -29,4 +29,11 @@ final class DSBannerSpecTests: XCTestCase {
         XCTAssertEqual(DSBannerStyle.messageTypography(theme.typography).size, theme.typography.bodyRegular.size)
         XCTAssertEqual(DSBannerStyle.messageTypography(theme.typography).size, 16)
     }
+
+    func testMessageStaysDarkOnTheLightStatusTintInDarkMode() {
+        let dark = ThemeConfiguration(brand: .coralCamo, style: .darkRounded)
+        XCTAssertEqual(DSBannerStyle.messageColor(.error, theme: dark), dark.colors.textNeutral05)
+        XCTAssertEqual(DSBannerStyle.messageColor(.neutral, theme: dark), dark.colors.textNeutral8)
+        XCTAssertEqual(DSBannerStyle.messageColor(.warning, theme: theme), theme.colors.textNeutral8)
+    }
 }

@@ -161,6 +161,7 @@ Stat card anatomy: title `h4` + one semantic tag badge (delta) in a row, caption
 - A form that tests what a page taught never sits under the reading: the reading ends with its own button (named after the next step, e.g. Check yourself) and the form opens alone on the next page, so the answer is recalled, not copied from just above.
 - A form with several answers groups each answer in its own inset card labelled with what it asks, and its graded result sits inside that card as one `DSBanner` (success, warning, error or neutral; title the verdict, message one line of feedback). Never a loose badge with free text under it: the eye must tie each result to its answer at a glance.
 - A graded form has one filled button at a time: the check action until it has run, then the next step; actions already done turn outlined. A reference answer is shown only on demand after checking, never under the fields.
+- The status tints (`errorBg`, `warningBg`, `successBg`, `infoBg`) are light in both modes (the Figma export has no dark value), so text on them is dark ink in both modes: `textNeutral8` in light, `textNeutral05` in dark (`DSBannerStyle.messageColor`). Never the page's text colour on a tint.
 
 ### Text fields
 

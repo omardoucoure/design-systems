@@ -4,6 +4,11 @@ enum DSBannerStyle {
     static func messageTypography(_ typography: TypographyTokens) -> TypographyStyle {
         typography.bodyRegular
     }
+
+    static func messageColor(_ severity: DSAlertSeverity, theme: ThemeConfiguration) -> Color {
+        guard theme.isDark, severity != .neutral else { return theme.colors.textNeutral8 }
+        return theme.colors.textNeutral05
+    }
 }
 
 // MARK: - DSBanner
@@ -104,7 +109,7 @@ public struct DSBanner<LeadingContent: View>: View {
                     Text(_message)
                         .font(messageStyle.font)
                         .tracking(messageStyle.tracking)
-                        .foregroundStyle(theme.colors.textNeutral8)
+                        .foregroundStyle(DSBannerStyle.messageColor(_severity, theme: theme))
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }
